@@ -55,8 +55,8 @@ en "Activate" una sola vez.
   mismos proyectos, mismo orden y mismas fotos. Cada proyecto trae en `"en"` su dirección y su
   nombre en inglés (`["iahouse-en", "IA HOUSE"]`); si falta, `gen.py` los deduce
   (`CASA X` → `X HOUSE`). Las etiquetas de las fichas se traducen con la tabla `TRAD` de `gen.py`.
-  La única página en inglés que vive en `data.json` es `studio`, porque sus láminas traen el
-  texto dentro de la imagen.
+  La página Estudio es solo texto (frase, equipo y servicios) y trae las dos versiones en la
+  misma entrada de `data.json`: cada texto es `[español, inglés]`.
 - Para un proyecto nuevo: subir las fotos a `img/`, añadir la entrada en `data.json`
   (lista `proyectos` + página con galería) y regenerar. `gen.py` crea solo la tira
   vertical del índice en `img/tiras/` (necesita Pillow: `pip install pillow`).

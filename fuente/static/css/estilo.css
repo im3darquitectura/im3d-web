@@ -113,6 +113,22 @@ a.banda:hover img { transform: scale(1.015); }
 @media (min-width: 1700px) { .indice { grid-template-columns: repeat(8, 1fr); } }
 @media (max-width: 1100px) { .indice { grid-template-columns: repeat(4, 1fr); } }
 
+/* ---------- Estudio: página tipográfica, sin fotos ---------- */
+.estudio-pagina { display: flex; flex-direction: column; min-height: calc(100vh - var(--cabecera) - 62px); min-height: calc(100svh - var(--cabecera) - 62px); }
+.estudio-frase { margin: clamp(40px, 7.5vh, 96px) 0; max-width: 27ch; font-size: clamp(19px, 2.6vw, 38px); line-height: 1.55; letter-spacing: .01em; }
+.estudio-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 110px); }
+.estudio-rotulo { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--tinta); font-size: 9px; font-weight: 400; letter-spacing: .28em; color: var(--gris); }
+.estudio-equipo { list-style: none; margin: 0; padding: 0; }
+.estudio-equipo li { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--linea); }
+.estudio-equipo b { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; }
+.estudio-equipo span { font-size: 10.5px; color: var(--gris); text-align: right; }
+.estudio-servicios .dato { grid-template-columns: minmax(130px, 36%) 1fr; padding: 15px 0; }
+.estudio-servicios .dato dt { font-size: 12px; font-weight: 700; letter-spacing: .26em; color: var(--tinta); text-transform: uppercase; }
+.estudio-servicios .dato dd { font-size: 10.5px; line-height: 1.75; color: var(--gris); }
+.estudio-pie { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-top: auto; padding-top: clamp(40px, 7vh, 80px); font-size: 9px; letter-spacing: .26em; color: var(--suave); text-transform: uppercase; }
+.estudio-pie a { font-size: 11px; font-weight: 700; letter-spacing: .3em; color: var(--tinta); border-bottom: 1.5px solid var(--tinta); padding-bottom: 4px; }
+.estudio-pie a:hover { color: var(--gris); border-bottom-color: var(--gris); }
+
 /* ---------- Apertura de proyecto: ficha a la izquierda, foto a la derecha ---------- */
 .apertura { display: grid; grid-template-columns: 2fr 3fr; border-bottom: 1px solid var(--linea); }
 .apertura-panel { display: flex; flex-direction: column; padding: clamp(22px, 3vw, 44px) var(--margen); min-width: 0; }
@@ -208,6 +224,11 @@ a.banda:hover img { transform: scale(1.015); }
   .franja-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
   .franja-hero .franja-der { align-items: flex-start; }
   .indice { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
+  .estudio-cols { grid-template-columns: 1fr; gap: 44px; }
+  .estudio-frase { margin: 44px 0 52px; }
+  .estudio-equipo li { flex-direction: column; gap: 4px; }
+  .estudio-equipo span { text-align: left; }
+  .estudio-servicios .dato { grid-template-columns: 1fr; gap: 6px; }
   .tira-img { aspect-ratio: 0.72; }
   .fila[style] { width: 100% !important; }
   /* las fotos de obra que comparten lámina se apilan, cada una a todo lo ancho */

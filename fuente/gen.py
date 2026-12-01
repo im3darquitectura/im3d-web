@@ -52,6 +52,7 @@ T = {
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
         nf="Página no encontrada", menu="Menú",
         construida="CONSTRUIDA", obra="OBRA CONSTRUIDA", fotos="FOTOGRAFÍAS", proy_cap="PROYECTO", visual="VISUALIZACIÓN 3D",
+        equipo="EQUIPO", servicios="SERVICIOS",
     ),
     "en": dict(
         items=[("HOME", "/home/"), ("PROJECTS", "/projects/"), ("STUDIO", "/studio/"), ("CONTACT", "/contact/"), ("ES", "/")],
@@ -66,11 +67,12 @@ T = {
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
         nf="Page not found", menu="Menu",
         construida="BUILT", obra="BUILT WORK", fotos="PHOTOGRAPHS", proy_cap="PROJECT", visual="3D VISUALIZATION",
+        equipo="TEAM", servicios="SERVICES",
     ),
 }
 # --------------------------------------------------------------------------
 # Versión en inglés: se genera sola a partir de la española, para que las dos sean siempre iguales.
-# En data.json solo vive "studio", porque sus láminas traen el texto en inglés dentro de la imagen.
+# Los textos libres (como los del Estudio) traen las dos versiones en data.json: [español, inglés].
 TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas primero)
     ("Interiorismo + Visualización", "Interior Design + Visualization"), ("Diseño + Construcción", "Design + Construction"),
     ("Diseño", "Design"), ("Tipo", "Type"), ("Estado", "Status"), ("Fecha", "Date"), ("Fotografía", "Photography"),
@@ -94,15 +96,12 @@ def nombre_en(uri, page):
     t = page["T"]
     return (re.sub(r"-es$", "", uri) + "-en", t[5:] + " HOUSE" if t.startswith("CASA ") else t)
 
-_es = {u: p for u, p in data.items() if u != "studio"}
+_es = dict(data)
 ES2EN = {u: nombre_en(u, p)[0] for u, p in _es.items()}
 EN2ES = {v: k for k, v in ES2EN.items()}
 assert len(EN2ES) == len(ES2EN) and not set(EN2ES) & set(ES2EN), "direcciones repetidas entre español e inglés"
 _en = {}
 for _u, _p in _es.items():
-    if _u == "estudio":
-        _en["studio"] = data["studio"]
-        continue
     _q = copy.deepcopy(_p)
     _q["T"] = nombre_en(_u, _p)[1]
     for _s in _q["S"]:
@@ -412,13 +411,30 @@ def render_proyecto(uri, page, lang):
     return "\n".join(parts)
 
 def render_estudio(uri, page, lang):
-    """Láminas del estudio: traen el texto dentro de la imagen, así que van completas, sin recorte."""
-    parts = []
-    covers = [s for s in page["S"] if s["t"] == "cover"]
-    for i, s in enumerate(covers, 1):
-        parts.append(f'<section class="lamina"><div class="banda banda-completa"><img src="{img(s["img"])}" loading="{"eager" if i == 1 else "lazy"}" alt="{e(page["T"])}"></div>'
-                     + franja(rotulo(page["T"]), f"{i:02d}") + "</section>")
-    return "\n".join(parts)
+    """Página tipográfica, sin fotos: una frase, el equipo (nombre y cargo) y los servicios.
+    En data.json cada texto trae [español, inglés]; el equipo, [nombre, cargo, cargo en inglés]."""
+    t = T[lang]
+    k = 0 if lang == "es" else 1
+    s = next(x for x in page["S"] if x["t"] == "estudio")
+    equipo = "".join(f'<li><b>{e(p[0])}</b><span>{e(p[1 + k])}</span></li>' for p in s["equipo"])
+    servicios = "".join(
+        f'<div class="dato"><dt>{e(nombre[k])}</dt><dd>{"<br>".join(e(x[k]) for x in items)}</dd></div>'
+        for nombre, items in s["servicios"])
+    return f"""<section class="seccion estudio-pagina">
+  {cabeza_seccion(page["T"], "IM3D ARQUITECTURA")}
+  <p class="estudio-frase">{e(s["frase"][k])}</p>
+  <div class="estudio-cols">
+    <div>
+      <h2 class="estudio-rotulo">{e(t["equipo"])}</h2>
+      <ul class="estudio-equipo">{equipo}</ul>
+    </div>
+    <div>
+      <h2 class="estudio-rotulo">{e(t["servicios"])}</h2>
+      <dl class="datos estudio-servicios">{servicios}</dl>
+    </div>
+  </div>
+  <div class="estudio-pie"><span>{e(t["sede"])}</span><a href="{t["contacto"]}">{e(t["contacto_t"])} <span aria-hidden="true">→</span></a></div>
+</section>"""
 
 def render_contacto(uri, page, lang):
     t = T[lang]
