@@ -62,6 +62,11 @@ a.banda:hover img { transform: scale(1.015); }
 .fila .foto { display: block; min-width: 0; overflow: hidden; background: var(--relleno); }
 .fila .foto img { width: 100%; height: 100%; object-fit: cover; }
 .foto { cursor: zoom-in; }
+/* Capítulos de un proyecto construido: fotografías de la obra y, después, renders del proyecto */
+.capitulo { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 30px var(--margen) 14px; }
+.capitulo b { font-size: 11px; letter-spacing: .34em; }
+.capitulo span { font-size: 9px; letter-spacing: .26em; color: var(--suave); white-space: nowrap; }
+.lamina + .capitulo { margin-top: 18px; border-top: 1px solid var(--linea); }
 
 .franja {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
@@ -101,7 +106,8 @@ a.banda:hover img { transform: scale(1.015); }
 .tira-img { display: block; aspect-ratio: 0.5; overflow: hidden; background: var(--relleno); }
 .tira-img img { width: 100%; height: 100%; object-fit: cover; }
 .tira:hover .tira-img img { transform: scale(1.04); }
-.tira-num { margin-top: 12px; font-size: 9px; letter-spacing: .2em; color: var(--suave); }
+.tira-num { margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 9px; letter-spacing: .2em; color: var(--suave); }
+.tira-tag { font-style: normal; font-size: 7.5px; letter-spacing: .2em; color: var(--tinta); border-bottom: 1px solid var(--tinta); padding-bottom: 1px; white-space: nowrap; }
 .tira-nombre { margin-top: 6px; font-size: 11.5px; line-height: 1.35; letter-spacing: .24em; text-transform: uppercase; overflow-wrap: anywhere; }
 .tira-meta { margin-top: 7px; display: flex; flex-direction: column; font-size: 10px; line-height: 1.5; color: var(--gris); }
 @media (min-width: 1700px) { .indice { grid-template-columns: repeat(8, 1fr); } }
@@ -121,7 +127,7 @@ a.banda:hover img { transform: scale(1.015); }
 .dato { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
 .dato dt { font-size: 8.5px; letter-spacing: .2em; color: var(--suave); overflow-wrap: anywhere; }
 .dato dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
-.apertura-foto { aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
+.apertura-foto { display: block; aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
 .apertura-foto img { width: 100%; height: 100%; object-fit: cover; }
 .apertura-contacto .apertura-foto { aspect-ratio: auto; max-height: none; min-height: calc(100vh - var(--cabecera)); position: relative; }
 .apertura-contacto .apertura-foto img { position: absolute; inset: 0; }
@@ -176,6 +182,8 @@ a.banda:hover img { transform: scale(1.015); }
   .apertura-pie { display: none; }
   .apertura-foto { aspect-ratio: 3 / 2; max-height: none; }
   .proyecto .apertura-foto { display: none; }   /* en pantallas angostas la misma foto abre la galería */
+  .proyecto .apertura-propia .apertura-foto { display: block; aspect-ratio: auto; }   /* salvo que sea una foto que no está en la galería */
+  .proyecto .apertura-propia .apertura-foto img { height: auto; }
   .apertura-contacto .apertura-foto { min-height: 0; aspect-ratio: 3 / 2; }
 }
 @media (max-width: 760px) {
@@ -202,6 +210,12 @@ a.banda:hover img { transform: scale(1.015); }
   .indice { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
   .tira-img { aspect-ratio: 0.72; }
   .fila[style] { width: 100% !important; }
+  /* las fotos de obra que comparten lámina se apilan, cada una a todo lo ancho */
+  .fila-obra[style] { flex-direction: column; aspect-ratio: auto !important; }
+  .fila-obra .foto[style] { flex: none !important; }
+  .fila-obra .foto img { height: auto; }
+  .capitulo { padding-top: 24px; }
+  .tira-tag { font-size: 7px; letter-spacing: .14em; }
   .paso { grid-template-columns: 1fr 1fr; }
   .paso .paso-todos { display: none; }
   .pie { flex-direction: column; align-items: flex-start; gap: 8px; }

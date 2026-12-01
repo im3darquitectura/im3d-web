@@ -1,7 +1,7 @@
 # IM3D Arquitectura — sitio estático
 
 Réplica de www.im3darquitectura.com (Portfoliobox) como sitio estático para GitHub Pages.
-60 páginas (ES + EN), 390 imágenes, mismas URL que el sitio actual (`/proyectos/`, `/casateyuna-es/`, `/home/`, …).
+72 páginas (36 en español y 36 en inglés), mismas URL que el sitio actual (`/proyectos/`, `/casateyuna-es/`, `/home/`, …).
 
 ## 1. Subir a GitHub
 
@@ -50,13 +50,34 @@ en "Activate" una sola vez.
 ## 5. Editar el sitio después
 
 - Textos y proyectos: editar `data.json` (en la carpeta `fuente/`), correr `python3 gen.py`
-  dentro de `fuente/` y copiar el resultado a la raíz con `cp -r site/. ..`
-  (o editar directamente el `index.html` de cada carpeta).
+  dentro de `fuente/` y copiar el resultado a la raíz con `cp -r site/. ..`.
+- **Solo se edita la versión en español.** La versión en inglés se genera sola a partir de ella:
+  mismos proyectos, mismo orden y mismas fotos. Cada proyecto trae en `"en"` su dirección y su
+  nombre en inglés (`["iahouse-en", "IA HOUSE"]`); si falta, `gen.py` los deduce
+  (`CASA X` → `X HOUSE`). Las etiquetas de las fichas se traducen con la tabla `TRAD` de `gen.py`.
+  La única página en inglés que vive en `data.json` es `studio`, porque sus láminas traen el
+  texto dentro de la imagen.
 - Para un proyecto nuevo: subir las fotos a `img/`, añadir la entrada en `data.json`
-  (lista de proyectos + página con galería) y regenerar. `gen.py` crea solo la tira
+  (lista `proyectos` + página con galería) y regenerar. `gen.py` crea solo la tira
   vertical del índice en `img/tiras/` (necesita Pillow: `pip install pillow`).
 - Estilos: `fuente/static/css/estilo.css` (se copia a `css/estilo.css` al generar).
-  Menú móvil y visor de fotos: `js/sitio.js`.
+  Menú móvil y visor de fotos: `fuente/static/js/sitio.js`.
+
+### Casas construidas
+
+Las casas con fotografías de la obra van primero en la lista `proyectos` y llevan la etiqueta
+CONSTRUIDA en el índice. En `data.json`:
+
+- `"construida": true` en la página del proyecto.
+- En su galería, `"obra": N` dice cuántas de las primeras imágenes de `g` son fotografías
+  (archivos `img/obra-<casa>-NN.jpg`); después de ellas van los renders, bajo el rótulo PROYECTO.
+- `"abre": [archivo, ancho, alto, "x% y%"]` es la foto que acompaña la ficha de apertura
+  (el último dato es el punto que debe quedar visible al recortarla).
+- Una imagen puede traer un cuarto dato: `{"fila": "f1"}` la pone en la misma lámina que sus
+  vecinas con igual `fila`; `{"foco": "50% 90%"}` fija qué parte se conserva al recortarla a 2:1.
+- En la lista `proyectos`, el cuarto dato de cada casa (0 a 1) es el punto horizontal de la foto
+  que queda en el centro de la tira del índice.
+- Cada portada del inicio dice en `"uri"` a qué proyecto lleva y en `"foco"` qué punto conservar.
 
 ## 6. Estética (rediseño de noviembre de 2026)
 
@@ -68,4 +89,3 @@ grises casi negros y el logo en su color original (`img/logo-im3d.png`).
 - Cada proyecto abre con una ficha tipográfica (nombre grande y datos) junto a la foto principal.
 - PT Mono se sirve desde `fuentes/` (licencia SIL OFL en `fuentes/LICENCIA-PT-Mono.txt`),
   así que el sitio ya no depende de Google Fonts.
-- Los rótulos de las portadas del inicio se definen en `PORTADAS`, dentro de `fuente/gen.py`.

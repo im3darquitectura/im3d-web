@@ -4,11 +4,14 @@
 Estética: la del Portafolio IM3D 2026 — fondo blanco, PT Mono, grises casi negros,
 fotos a todo lo ancho con una franja blanca de rótulo y fichas tipográficas.
 
+La versión en inglés no se escribe a mano: se genera a partir de la española (mismos proyectos,
+mismo orden y mismas fotos), con los nombres en inglés que cada proyecto trae en "en".
+
 Uso:   python3 gen.py            (escribe en fuente/site)
        cp -r site/. ..           (copia el resultado a la raíz del repositorio)
 Requiere Pillow solo para crear las tiras del índice (img/tiras); sin Pillow usa la foto completa.
 """
-import json, os, re, shutil, html
+import copy, json, os, re, shutil, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
@@ -25,6 +28,8 @@ images = {}
 PREVIEW = os.environ.get("PREVIEW") == "1"   # usar las imágenes remotas (solo para previsualizar)
 def img(name, folder="page"):
     local = f"img/{name}"
+    if name.startswith("obra-"):                 # fotos de obra: viven solo en el repositorio
+        return "/" + local
     images[local] = CDN + f"{folder}/{name}"
     return images[local] if PREVIEW else "/" + local
 
@@ -46,6 +51,7 @@ T = {
         intro="Estudio de arquitectura e interiorismo especializado en visualización 3D.",
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
         nf="Página no encontrada", menu="Menú",
+        construida="CONSTRUIDA", obra="OBRA CONSTRUIDA", fotos="FOTOGRAFÍAS", proy_cap="PROYECTO", visual="VISUALIZACIÓN 3D",
     ),
     "en": dict(
         items=[("HOME", "/home/"), ("PROJECTS", "/projects/"), ("STUDIO", "/studio/"), ("CONTACT", "/contact/"), ("ES", "/")],
@@ -59,22 +65,60 @@ T = {
         intro="Architecture and interior design studio specialized in 3D visualization.",
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
         nf="Page not found", menu="Menu",
+        construida="BUILT", obra="BUILT WORK", fotos="PHOTOGRAPHS", proy_cap="PROJECT", visual="3D VISUALIZATION",
     ),
 }
-EN_PAGES = {"home", "projects", "studio", "contact"}
-def lang_of(uri):
-    return "en" if (uri in EN_PAGES or uri.endswith("-en")) else "es"
+# --------------------------------------------------------------------------
+# Versión en inglés: se genera sola a partir de la española, para que las dos sean siempre iguales.
+# En data.json solo vive "studio", porque sus láminas traen el texto en inglés dentro de la imagen.
+TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas primero)
+    ("Interiorismo + Visualización", "Interior Design + Visualization"), ("Diseño + Construcción", "Design + Construction"),
+    ("Diseño", "Design"), ("Tipo", "Type"), ("Estado", "Status"), ("Fecha", "Date"), ("Fotografía", "Photography"),
+    ("Vivienda Unifamiliar", "Single-Family Home"), ("Vivienda Multifamiliar", "Multi-Family Housing"),
+    ("Pesebreras", "Stables"), ("Picadero", "Riding Arena"), ("Consultorio", "Medical Office"), ("Obra construida", "Built"),
+    ("Contáctanos", "Contact us"), ("Teléfono", "Phone"), ("Correo Electrónico", "Email"), ("Correo", "Email"),
+    ("Nombre", "Name"), ("Celular", "Mobile"), ("Mensaje", "Message"), ("Enviar", "Send"),
+]
+def traduce(s):
+    for a, b in TRAD:
+        s = s.replace(a, b)
+    return s
 
-# Rótulos de las portadas del inicio (por nombre de archivo): casa, ubicación y página del proyecto
-# (el último dato es el punto de la foto que debe quedar visible cuando el celular la recorta)
-PORTADAS = {
-    "ia-": ("CASA IA", "Villavicencio, Meta", "casaia-es", "72% 50%"),
-    "rq-": ("CASA RQ", "Rionegro, Antioquia", None, "55% 50%"),
-    "le-house": ("LE HOUSE", "El Retiro, Antioquia", "lehouse-es", "50% 50%"),
-    "serena": ("CASA SERENA", "Envigado, Antioquia", "casaserena-es", "50% 50%"),
-    "toga": ("CASA TOGA", "El Retiro, Antioquia", "casatoga-es", "50% 50%"),
-    "casa-e": ("CASA E", "Envigado, Antioquia", "casae-es", "60% 50%"),
-}
+GENERALES = {"inicio": ("home", "HOME"), "proyectos": ("projects", "PROJECTS"), "estudio": ("studio", "STUDIO"), "contacto": ("contact", "CONTACT")}
+def nombre_en(uri, page):
+    """Dirección y título en inglés: los de "en" si el proyecto los trae; si no, 'CASA X' -> 'X HOUSE'."""
+    if uri in GENERALES:
+        return GENERALES[uri]
+    if page.get("en"):
+        return tuple(page["en"])
+    t = page["T"]
+    return (re.sub(r"-es$", "", uri) + "-en", t[5:] + " HOUSE" if t.startswith("CASA ") else t)
+
+_es = {u: p for u, p in data.items() if u != "studio"}
+ES2EN = {u: nombre_en(u, p)[0] for u, p in _es.items()}
+EN2ES = {v: k for k, v in ES2EN.items()}
+assert len(EN2ES) == len(ES2EN) and not set(EN2ES) & set(ES2EN), "direcciones repetidas entre español e inglés"
+_en = {}
+for _u, _p in _es.items():
+    if _u == "estudio":
+        _en["studio"] = data["studio"]
+        continue
+    _q = copy.deepcopy(_p)
+    _q["T"] = nombre_en(_u, _p)[1]
+    for _s in _q["S"]:
+        if _s["t"] == "collection":
+            _s["c"] = [[ES2EN[c[0]], nombre_en(c[0], _es[c[0]])[1]] + c[2:] for c in _s["c"]]
+        if "p" in _s:
+            _s["p"] = [traduce(x) for x in _s["p"]]
+        if "form" in _s:
+            _s["form"] = [[a, traduce(b)] for a, b in _s["form"]]
+            _s["btn"] = traduce(_s.get("btn", "Enviar"))
+    _en[ES2EN[_u]] = _q
+data = {**_es, **_en}
+def lang_of(uri):
+    return "en" if uri in EN2ES else "es"
+def direccion(uri):
+    return f"https://{DOMAIN}/" if uri == "inicio" else f"https://{DOMAIN}/{uri}/"
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -116,7 +160,8 @@ def nombre_lineas(t):
     return t.split(" ", 1)
 
 # Tiras verticales del índice (recorte central), para no cargar 31 fotos grandes
-def tira(name):
+def tira(name, cx=0.5):
+    """cx: punto horizontal de la foto (0 a 1) que debe quedar en el centro de la tira."""
     src = os.path.join(REPO, "img", name)
     dst_rel = f"img/tiras/{os.path.splitext(name)[0]}.jpg"
     if PREVIEW or not os.path.exists(src):
@@ -130,7 +175,8 @@ def tira(name):
     im = Image.open(src).convert("RGB")
     w, h = im.size
     cw = min(w, round(h * 0.56))
-    im = im.crop(((w - cw) // 2, 0, (w - cw) // 2 + cw, h))
+    x0 = max(0, min(w - cw, round(cx * w - cw / 2)))
+    im = im.crop((x0, 0, x0 + cw, h))
     im.thumbnail((560, 1000))
     im.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
     img(name)                       # la foto completa sigue en la lista de imágenes
@@ -140,8 +186,16 @@ def tira(name):
 def layout(uri, title, body, lang, extra_class=""):
     t = T[lang]
     cur = "/" if uri == "inicio" else f"/{uri}/"
+    otro = ES2EN.get(uri) if lang == "es" else EN2ES.get(uri)      # la misma página en el otro idioma
+    alternas = ""
+    if otro:
+        u_es, u_en = (uri, otro) if lang == "es" else (otro, uri)
+        alternas = (f'<link rel="alternate" hreflang="es" href="{direccion(u_es)}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{direccion(u_en)}">\n')
     nav = []
     for label, href in t["items"]:
+        if label in ("EN", "ES") and otro:
+            href = "/" if otro == "inicio" else f"/{otro}/"
         cls = []
         if href == cur or (href == t["proyectos"] and (uri.endswith("-es") or uri.endswith("-en") or uri == "casa")):
             cls.append("activo")
@@ -159,7 +213,7 @@ def layout(uri, title, body, lang, extra_class=""):
 <meta name="description" content="{e(t['desc'])}">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{canonical}">
-<meta property="og:site_name" content="IM3D Arquitectura">
+{alternas}<meta property="og:site_name" content="IM3D Arquitectura">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{canonical}">
@@ -207,13 +261,16 @@ def indice(col, lang, limite=None):
     t = T[lang]
     items = col[:limite] if limite else col
     cards = []
-    for i, (suri, title, thumb) in enumerate(items, 1):
+    for i, c in enumerate(items, 1):
+        suri, title, thumb = c[:3]
+        cx = c[3] if len(c) > 3 else 0.5
+        tag = f'<i class="tira-tag">{e(t["construida"])}</i>' if data[suri].get("construida") else ""
         f = ficha(suri)
         nombre = "<br>".join(e(x) for x in nombre_lineas(title))
         meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
         cards.append(
-            f'<a class="tira" href="/{suri}/"><span class="tira-img"><img src="{tira(thumb)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
-            f'<span class="tira-num">{i:02d}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
+            f'<a class="tira" href="/{suri}/"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
+            f'<span class="tira-num"><span>{i:02d}</span>{tag}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
     return '<div class="indice">' + "\n".join(cards) + "</div>"
 
 def cabeza_seccion(titulo, derecha, intro=""):
@@ -226,13 +283,13 @@ def render_inicio(uri, page, lang):
     col = data["proyectos" if lang == "es" else "projects"]["S"][0]["c"]
     parts = []
     for i, s in enumerate(covers, 1):
-        cap = next((v for k, v in PORTADAS.items() if s["img"].startswith(k)), None)
-        foco = f' style="object-position:{cap[3]}"' if cap else ""
-        if cap and lang == "es":
-            nombre, lugar, dest = cap[:3]
-            enlace = (t["ver_proyecto"], f"/{dest}/") if dest else None
-            izq = rotulo(nombre, lugar)
-            href = f"/{dest}/" if dest else t["proyectos"]
+        foco = f' style="object-position:{s["foco"]}"' if s.get("foco") else ""
+        dest = s.get("uri")
+        if dest:
+            dest = dest if lang == "es" else ES2EN[dest]
+            f = ficha(dest)
+            nombre, href = f["titulo"], f"/{dest}/"
+            izq, enlace = rotulo(nombre, lugar_corto(f["lugar"])), (t["ver_proyecto"], href)
         else:
             izq, enlace, href = rotulo("IM3D ARQUITECTURA"), (t["ver_proyectos"], t["proyectos"]), t["proyectos"]
             nombre = "IM3D Arquitectura"
@@ -253,26 +310,41 @@ def render_coleccion(uri, page, lang):
     col = page["S"][0]["c"]
     return f'<section class="seccion seccion-indice">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}", t["intro"])}{indice(col, lang)}</section>'
 
-def filas_fotos(fotos):
-    """Agrupa las fotos en láminas: horizontales a todo lo ancho; verticales y cuadradas en fila."""
-    filas, grupo = [], []
+def extra(g):
+    """Datos opcionales de una foto: {"fila": id} la agrupa con sus vecinas; {"foco": "x% y%"} fija el recorte."""
+    return g[3] if len(g) > 3 else {}
+
+def filas_fotos(fotos, base=0):
+    """Agrupa las fotos en láminas: horizontales a todo lo ancho; verticales y cuadradas en fila.
+    Las que traen "fila" van juntas en la misma lámina, tal como salen en el portafolio."""
+    filas, grupo, clave = [], [], [None]
     def cierra():
         if grupo:
             filas.append(list(grupo)); grupo.clear()
-    for i, g in enumerate(fotos):
+        clave[0] = None
+    for i, g in enumerate(fotos, base):
         asp = g[1] / g[2]
-        if asp >= 1.25:
+        fid = extra(g).get("fila")
+        if fid:
+            if clave[0] != fid:
+                cierra()
+            grupo.append((i, g)); clave[0] = fid
+        elif asp >= 1.25:
             cierra(); filas.append([(i, g)])
         else:
-            if grupo and sum(x[1][1] / x[1][2] for x in grupo) + asp > 2.05:
+            if clave[0] or (grupo and sum(x[1][1] / x[1][2] for x in grupo) + asp > 2.2):
                 cierra()
             grupo.append((i, g))
     cierra()
     return filas
 
+def capitulo(izq, der):
+    return f'<div class="capitulo"><b>{e(izq)}</b><span>{e(der)}</span></div>'
+
 def render_proyecto(uri, page, lang):
     t = T[lang]
     f = ficha(uri)
+    gal = next(s for s in page["S"] if s["t"] == "gallery")
     col = data["proyectos" if lang == "es" else "projects"]["S"][0]["c"]
     uris = [c[0] for c in col]
     pos = uris.index(uri) if uri in uris else -1
@@ -281,8 +353,15 @@ def render_proyecto(uri, page, lang):
     nombre = "<br>".join(e(x) for x in nombre_lineas(f["titulo"]))
     filas = [(t["ubicacion"], lugar_largo(f["lugar"]))] + f["filas"] if f["lugar"] else f["filas"]
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
-    g0 = f["fotos"][0]
-    parts = [f"""<section class="apertura">
+    # Foto de apertura: la de "abre" o, si no hay, la primera de la galería.
+    # Si no está en la galería ("propia") se puede ampliar y también se muestra en el celular.
+    ab = gal.get("abre") or list(f["fotos"][0][:3]) + [None]
+    propia = ab[0] not in {g[0] for g in f["fotos"]}
+    foco = f' style="object-position:{ab[3]}"' if ab[3] else ""
+    ab_img = f'<img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}"{foco} alt="{e(f["titulo"])}">'
+    ab_html = (f'<a class="apertura-foto foto" href="{img(ab[0])}">{ab_img}</a>' if propia
+               else f'<div class="apertura-foto">{ab_img}</div>')
+    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}">
   <div class="apertura-panel">
     <div class="apertura-top"><span>{e(t['proyecto'])} {num}</span><span>{num} / {total}</span></div>
     <div class="apertura-centro">
@@ -292,23 +371,37 @@ def render_proyecto(uri, page, lang):
     </div>
     <div class="apertura-pie"><span>IM3D ARQUITECTURA</span></div>
   </div>
-  <div class="apertura-foto"><img src="{img(g0[0])}" width="{g0[1]}" height="{g0[2]}" alt="{e(f['titulo'])}"></div>
+  {ab_html}
 </section>
 <div class="galeria">"""]
     rot = rotulo(f["titulo"], lugar_corto(f["lugar"]))
-    for n, fila in enumerate(filas_fotos(f["fotos"]), 1):
-        suma = sum(g[1] / g[2] for _, g in fila)
-        if len(fila) == 1 and suma >= 1.25:
-            i, g = fila[0]
-            celdas = (f'<a class="foto banda" href="{img(g[0])}" data-i="{i}"><img src="{img(g[0])}" width="{g[1]}" height="{g[2]}" '
-                      f'loading="{"eager" if n == 1 else "lazy"}" alt="{e(f["titulo"])}"></a>')
-        else:
-            ancho = min(100.0, suma / 2 * 100)
-            cs = "".join(
-                f'<a class="foto" href="{img(g[0])}" data-i="{i}" style="flex:{g[1] / g[2]:.4f} 1 0"><img src="{img(g[0])}" width="{g[1]}" height="{g[2]}" loading="lazy" alt="{e(f["titulo"])}"></a>'
-                for i, g in fila)
-            celdas = f'<div class="fila" style="width:{ancho:.2f}%;aspect-ratio:{suma:.4f}">{cs}</div>'
-        parts.append(f'<section class="lamina">{celdas}{franja(rot, f"{n:02d}")}</section>')
+    # Las casas construidas abren con sus fotografías ("obra") y cierran con los renders del proyecto
+    obra = gal.get("obra", 0)
+    bloques = []
+    if obra:
+        bloques.append((f["fotos"][:obra], 0, (t["obra"], f"{obra + (1 if propia else 0):02d} {t['fotos']}")))
+    if f["fotos"][obra:]:
+        bloques.append((f["fotos"][obra:], obra, (t["proy_cap"], t["visual"]) if obra else None))
+    n = 0
+    for grupo, base, cap in bloques:
+        if cap:
+            parts.append(capitulo(*cap))
+        for fila in filas_fotos(grupo, base):
+            n += 1
+            suma = sum(g[1] / g[2] for _, g in fila)
+            if len(fila) == 1 and suma >= 1.25:
+                i, g = fila[0]
+                fc = f' style="object-position:{extra(g)["foco"]}"' if extra(g).get("foco") else ""
+                celdas = (f'<a class="foto banda" href="{img(g[0])}" data-i="{i}"><img src="{img(g[0])}" width="{g[1]}" height="{g[2]}"{fc} '
+                          f'loading="{"eager" if n == 1 else "lazy"}" alt="{e(f["titulo"])}"></a>')
+            else:
+                fija = bool(extra(fila[0][1]).get("fila"))
+                ancho = 100.0 if fija else min(100.0, suma / 2 * 100)
+                cs = "".join(
+                    f'<a class="foto" href="{img(g[0])}" data-i="{i}" style="flex:{g[1] / g[2]:.4f} 1 0"><img src="{img(g[0])}" width="{g[1]}" height="{g[2]}" loading="lazy" alt="{e(f["titulo"])}"></a>'
+                    for i, g in fila)
+                celdas = f'<div class="fila{" fila-obra" if fija else ""}" style="width:{ancho:.2f}%;aspect-ratio:{suma:.4f}">{cs}</div>'
+            parts.append(f'<section class="lamina">{celdas}{franja(rot, f"{n:02d}")}</section>')
     parts.append("</div>")
     if pos >= 0:
         a, s = col[pos - 1], col[(pos + 1) % len(col)]
@@ -396,7 +489,7 @@ for uri, page in data.items():
     open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(doc)
     if uri == "inicio":
         open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(doc)
-    sitemap.append(f"https://{DOMAIN}/" if uri == "inicio" else f"https://{DOMAIN}/{uri}/")
+    sitemap.append(direccion(uri))
 
 # estáticos: hojas de estilo, script, fuente PT Mono y logo
 for d in ("css", "js", "fuentes"):
