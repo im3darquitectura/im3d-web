@@ -107,7 +107,7 @@ a.banda:hover img { transform: scale(1.015); }
 .filtro button:hover { color: var(--tinta); }
 .filtro button.activo { color: var(--tinta); font-weight: 700; border-bottom-color: var(--tinta); }
 .tira[hidden] { display: none; }
-.indice { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 12px; margin-top: 30px; }
+.indice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 14px; margin-top: 30px; }
 .tira { display: flex; flex-direction: column; min-width: 0; }
 .tira-img { display: block; aspect-ratio: 0.5; overflow: hidden; background: var(--relleno); }
 .tira-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -116,7 +116,7 @@ a.banda:hover img { transform: scale(1.015); }
 .tira-tag { font-style: normal; font-size: 7.5px; letter-spacing: .2em; color: var(--tinta); border-bottom: 1px solid var(--tinta); padding-bottom: 1px; white-space: nowrap; }
 .tira-nombre { margin-top: 6px; font-size: 11.5px; line-height: 1.35; letter-spacing: .24em; text-transform: uppercase; overflow-wrap: anywhere; }
 .tira-meta { margin-top: 7px; display: flex; flex-direction: column; font-size: 10px; line-height: 1.5; color: var(--gris); }
-@media (max-width: 1100px) { .indice { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1100px) { .indice { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Estudio: página tipográfica, sin fotos ---------- */
 .estudio-pagina { display: flex; flex-direction: column; min-height: calc(100vh - var(--cabecera) - 62px); min-height: calc(100svh - var(--cabecera) - 62px); }

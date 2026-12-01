@@ -185,7 +185,7 @@ def tira(name, cx=0.5):
     cw = min(w, round(h * 0.56))
     x0 = max(0, min(w - cw, round(cx * w - cw / 2)))
     im = im.crop((x0, 0, x0 + cw, h))
-    im.thumbnail((560, 1000))
+    im.thumbnail((840, 1500))      # la lista va a cuatro tiras por fila: hasta ~450 px de ancho en pantalla
     im.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
     img(name)                       # la foto completa sigue en la lista de imágenes
     return "/" + dst_rel
