@@ -75,7 +75,7 @@ T = {
 # Versión en inglés: se genera sola a partir de la española, para que las dos sean siempre iguales.
 # Los textos libres (como los del Estudio) traen las dos versiones en data.json: [español, inglés].
 TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas primero)
-    ("Estados Unidos", "United States"),
+    ("Estados Unidos", "United States"), ("Cabañas, hotel y casas", "Cabins, Hotel and Houses"),
     ("Interiorismo + Visualización", "Interior Design + Visualization"), ("Diseño + Construcción", "Design + Construction"),
     ("Diseño", "Design"), ("Tipo", "Type"), ("Estado", "Status"), ("Fecha", "Date"), ("Fotografía", "Photography"),
     ("Vivienda Unifamiliar", "Single-Family Home"), ("Vivienda Multifamiliar", "Multi-Family Housing"),
@@ -273,7 +273,7 @@ GRUPOS = [   # grupos del filtro de proyectos (es, en) y los tipos de ficha que 
     (("Vivienda Multifamiliar", "Multi-Family Housing"), ["Vivienda Multifamiliar"]),
     (("Interiorismo", "Interior Design"), ["Apartamento", "Oficinas", "Consultorio", "Terraza"]),
     (("Comercial", "Commercial"), ["Rooftop", "Bar", "Vivero", "Local comercial"]),
-    (("Hotelería", "Hospitality"), ["Hotel", "Hostal"]),
+    (("Hotelería", "Hospitality"), ["Hotel", "Hostal", "Cabañas, hotel y casas"]),
     (("Institucional", "Institutional"), ["Edificio deportivo", "Plazoleta"]),
 ]
 def grupo_de(uri, lang):
