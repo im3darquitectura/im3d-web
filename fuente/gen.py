@@ -306,7 +306,7 @@ def indice(col, lang, limite=None):
     for i, c in enumerate(items, 1):
         suri, title, thumb = c[:3]
         cx = c[3] if len(c) > 3 else 0.5
-        tag = f'<i class="tira-tag">{e(t["construida"])}</i>' if data[suri].get("construida") else ""
+        tag = ""     # las obras construidas van primero en la lista, sin etiqueta
         f = ficha(suri)
         nombre = "<br>".join(e(x) for x in nombre_lineas(title))
         meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
@@ -455,7 +455,7 @@ def render_proyecto(uri, page, lang):
     return "\n".join(parts)
 
 def render_estudio(uri, page, lang):
-    """Página tipográfica, sin fotos: una frase, el equipo (nombre y cargo) y los servicios.
+    """Página tipográfica, sin fotos: una frase (opcional), el equipo (nombre y cargo) y los servicios.
     En data.json cada texto trae [español, inglés]; el equipo, [nombre, cargo, cargo en inglés]."""
     t = T[lang]
     k = 0 if lang == "es" else 1
@@ -464,9 +464,10 @@ def render_estudio(uri, page, lang):
     servicios = "".join(
         f'<div class="dato"><dt>{e(nombre[k])}</dt><dd>{"<br>".join(e(x[k]) for x in items)}</dd></div>'
         for nombre, items in s["servicios"])
+    frase = f'<p class="estudio-frase">{e(s["frase"][k])}</p>' if s.get("frase") else '<div class="estudio-aire"></div>'
     return f"""<section class="seccion estudio-pagina">
   {cabeza_seccion(page["T"], "IM3D ARQUITECTURA")}
-  <p class="estudio-frase">{e(s["frase"][k])}</p>
+  {frase}
   <div class="estudio-cols">
     <div>
       <h2 class="estudio-rotulo">{e(t["equipo"])}</h2>

@@ -76,8 +76,8 @@ Interiorismo · Comercial · Hotelería · Institucional). Cada proyecto conserv
 
 ### Casas construidas
 
-Las casas con fotografías de la obra van primero en la lista `proyectos` y llevan la etiqueta
-CONSTRUIDA en el índice. En `data.json`:
+Las obras con fotografías reales van primero en la lista `proyectos` (sin etiqueta en el índice).
+En `data.json`:
 
 - `"construida": true` en la página del proyecto.
 - En su galería, `"obra": N` dice cuántas de las primeras imágenes de `g` son fotografías

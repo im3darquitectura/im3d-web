@@ -121,6 +121,7 @@ a.banda:hover img { transform: scale(1.015); }
 
 /* ---------- Estudio: página tipográfica, sin fotos ---------- */
 .estudio-pagina { display: flex; flex-direction: column; min-height: calc(100vh - var(--cabecera) - 62px); min-height: calc(100svh - var(--cabecera) - 62px); }
+.estudio-aire { height: clamp(40px, 7.5vh, 96px); }
 .estudio-frase { margin: clamp(40px, 7.5vh, 96px) 0; max-width: 27ch; font-size: clamp(19px, 2.6vw, 38px); line-height: 1.55; letter-spacing: .01em; }
 .estudio-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 110px); }
 .estudio-rotulo { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--tinta); font-size: 9px; font-weight: 400; letter-spacing: .28em; color: var(--gris); }
@@ -232,6 +233,7 @@ a.banda:hover img { transform: scale(1.015); }
   .indice { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
   .estudio-cols { grid-template-columns: 1fr; gap: 44px; }
   .estudio-frase { margin: 44px 0 52px; }
+  .estudio-aire { height: 44px; }
   .estudio-equipo li { flex-direction: column; gap: 4px; }
   .estudio-equipo span { text-align: left; }
   .estudio-servicios .dato { grid-template-columns: 1fr; gap: 6px; }
