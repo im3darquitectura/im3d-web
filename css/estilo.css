@@ -101,6 +101,12 @@ a.banda:hover img { transform: scale(1.015); }
 .seccion-mas a { font-size: 11px; font-weight: 700; letter-spacing: .3em; border-bottom: 1.5px solid var(--tinta); padding-bottom: 4px; }
 .seccion-mas a:hover { color: var(--gris); border-bottom-color: var(--gris); }
 
+.filtro { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; }
+.filtro button { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; margin: 0; padding: 0 0 5px; font: inherit; font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--suave); cursor: pointer; white-space: nowrap; }
+.filtro button i { font-style: normal; margin-left: 8px; font-size: 8px; letter-spacing: .08em; }
+.filtro button:hover { color: var(--tinta); }
+.filtro button.activo { color: var(--tinta); font-weight: 700; border-bottom-color: var(--tinta); }
+.tira[hidden] { display: none; }
 .indice { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 12px; margin-top: 30px; }
 .tira { display: flex; flex-direction: column; min-width: 0; }
 .tira-img { display: block; aspect-ratio: 0.5; overflow: hidden; background: var(--relleno); }

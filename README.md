@@ -63,6 +63,13 @@ en "Activate" una sola vez.
 - Estilos: `fuente/static/css/estilo.css` (se copia a `css/estilo.css` al generar).
   Menú móvil y visor de fotos: `fuente/static/js/sitio.js`.
 
+### Filtro por tipo de proyecto
+
+La página de proyectos tiene un filtro (Todos · Vivienda Unifamiliar · Hotel…). Los botones salen solos de la línea
+**Tipo** de cada ficha: para que un proyecto aparezca en otro grupo basta cambiarle el tipo en `fuente/data.json`.
+Si el tipo es nuevo, agrega su traducción a la tabla `TRAD` de `fuente/gen.py` para la versión en inglés.
+Un enlace como `/proyectos/#hotel` abre la página ya filtrada.
+
 ### Casas construidas
 
 Las casas con fotografías de la obra van primero en la lista `proyectos` y llevan la etiqueta

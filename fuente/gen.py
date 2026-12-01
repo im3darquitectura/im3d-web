@@ -12,6 +12,7 @@ Uso:   python3 gen.py            (escribe en fuente/site)
 Requiere Pillow solo para crear las tiras del índice (img/tiras); sin Pillow usa la foto completa.
 """
 import copy, json, os, re, shutil, html
+import unicodedata
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ROOT)
@@ -46,7 +47,7 @@ T = {
         inicio="/", proyectos="/proyectos/", contacto="/contacto/",
         hero="ESTUDIO DE ARQUITECTURA", hero_sub="",
         ver_proyectos="VER PROYECTOS", ver_proyecto="VER PROYECTO", ver_todos="VER TODOS LOS PROYECTOS",
-        proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS",
+        proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS", filtro_todos="Todos", filtro="Tipo de proyecto",
         ubicacion="UBICACIÓN", anterior="ANTERIOR", siguiente="SIGUIENTE", todos="TODOS LOS PROYECTOS",
         intro="Estudio de arquitectura.",
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
@@ -61,7 +62,7 @@ T = {
         inicio="/home/", proyectos="/projects/", contacto="/contact/",
         hero="ARCHITECTURE STUDIO", hero_sub="",
         ver_proyectos="VIEW PROJECTS", ver_proyecto="VIEW PROJECT", ver_todos="VIEW ALL PROJECTS",
-        proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS",
+        proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS", filtro_todos="All", filtro="Project type",
         ubicacion="LOCATION", anterior="PREVIOUS", siguiente="NEXT", todos="ALL PROJECTS",
         intro="Architecture studio.",
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
@@ -74,6 +75,7 @@ T = {
 # Versión en inglés: se genera sola a partir de la española, para que las dos sean siempre iguales.
 # Los textos libres (como los del Estudio) traen las dos versiones en data.json: [español, inglés].
 TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas primero)
+    ("Estados Unidos", "United States"),
     ("Interiorismo + Visualización", "Interior Design + Visualization"), ("Diseño + Construcción", "Design + Construction"),
     ("Diseño", "Design"), ("Tipo", "Type"), ("Estado", "Status"), ("Fecha", "Date"), ("Fotografía", "Photography"),
     ("Vivienda Unifamiliar", "Single-Family Home"), ("Vivienda Multifamiliar", "Multi-Family Housing"),
@@ -256,6 +258,29 @@ def rotulo(nombre, lugar=""):
     l = f'<span class="rotulo-lugar">{e(lugar)}</span>' if lugar else ""
     return f'<b class="rotulo-nombre">{e(nombre)}</b>{l}'
 
+def tipo_de(uri):
+    """Tipo de proyecto tal como está en la ficha, sin el área: 'Vivienda Unifamiliar 420 m²' -> 'Vivienda Unifamiliar'."""
+    for etq, val in ficha(uri)["filas"]:
+        if etq.lower().startswith(("tipo", "type")):
+            return re.sub(r"\s*\d[\d.,]*\s*m².*$", "", val).strip()
+    return ""
+def slug_tipo(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+def filtro_tipos(col, lang):
+    """Fila de filtros de la página de proyectos: un botón por cada tipo que haya en las fichas."""
+    t = T[lang]
+    cuenta = {}
+    for c in col:
+        k = tipo_de(c[0])
+        if k: cuenta[k] = cuenta.get(k, 0) + 1
+    orden = sorted(cuenta, key=lambda k: (-cuenta[k], k))
+    if len(orden) < 2:
+        return ""
+    b = [f'<button type="button" class="activo" aria-pressed="true" data-f="">{e(t["filtro_todos"])}<i>{len(col):02d}</i></button>']
+    b += [f'<button type="button" aria-pressed="false" data-f="{slug_tipo(k)}">{e(k)}<i>{cuenta[k]:02d}</i></button>' for k in orden]
+    return f'<nav class="filtro" aria-label="{e(t["filtro"])}">' + "".join(b) + "</nav>"
+
 def indice(col, lang, limite=None):
     """Índice de proyectos en tiras verticales, como la página PROYECTOS del portafolio."""
     t = T[lang]
@@ -269,7 +294,7 @@ def indice(col, lang, limite=None):
         nombre = "<br>".join(e(x) for x in nombre_lineas(title))
         meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
         cards.append(
-            f'<a class="tira" href="/{suri}/"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
+            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(tipo_de(suri))}"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
             f'<span class="tira-num"><span>{i:02d}</span>{tag}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
     return '<div class="indice">' + "\n".join(cards) + "</div>"
 
@@ -309,7 +334,7 @@ def render_inicio(uri, page, lang):
 def render_coleccion(uri, page, lang):
     t = T[lang]
     col = page["S"][0]["c"]
-    return f'<section class="seccion seccion-indice">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}", t["intro"])}{indice(col, lang)}</section>'
+    return f'<section class="seccion seccion-indice">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}", t["intro"])}{filtro_tipos(col, lang)}{indice(col, lang)}</section>'
 
 def extra(g):
     """Datos opcionales de una foto: {"fila": id} la agrupa con sus vecinas; {"foco": "x% y%"} fija el recorte."""

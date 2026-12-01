@@ -1,4 +1,4 @@
-/* IM3D Arquitectura — menú móvil, lightbox de galerías y mensaje del formulario */
+/* IM3D Arquitectura — menú móvil, lightbox de galerías, filtro de proyectos y mensaje del formulario */
 (function () {
   // Menú móvil
   var btn = document.querySelector('.menu-btn');
@@ -49,6 +49,36 @@
       var dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
     });
+  }
+
+  // Filtro por tipo de proyecto (página de proyectos)
+  var filtro = document.querySelector('.filtro');
+  if (filtro) {
+    var tiras = Array.prototype.slice.call(document.querySelectorAll('.seccion-indice .tira'));
+    var botones = Array.prototype.slice.call(filtro.querySelectorAll('button'));
+    var cuenta = document.querySelector('.seccion-indice .seccion-cabeza span');
+    var filtrar = function (f, escribir) {
+      if (!botones.some(function (b) { return b.getAttribute('data-f') === f; })) f = '';
+      var n = 0;
+      tiras.forEach(function (a) {
+        var ver = !f || a.getAttribute('data-tipo') === f;
+        a.hidden = !ver;
+        if (ver) n++;
+      });
+      botones.forEach(function (b) {
+        var on = b.getAttribute('data-f') === f;
+        b.classList.toggle('activo', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (cuenta) cuenta.textContent = cuenta.textContent.replace(/^\d+/, (n < 10 ? '0' : '') + n);
+      if (escribir && window.history && history.replaceState) history.replaceState(null, '', f ? '#' + f : location.pathname + location.search);
+    };
+    var delHash = function () { try { return decodeURIComponent(location.hash.slice(1)); } catch (err) { return ''; } };
+    botones.forEach(function (b) {
+      b.addEventListener('click', function () { filtrar(b.getAttribute('data-f'), true); });
+    });
+    if (location.hash) filtrar(delHash(), false);
+    window.addEventListener('hashchange', function () { filtrar(delHash(), false); });
   }
 
   // Confirmación del formulario (?enviado=1)
