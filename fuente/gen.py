@@ -167,7 +167,7 @@ def nombre_lineas(t):
     """'CASA EL CANTÓN' -> ['CASA', 'EL CANTÓN']; los nombres de una palabra quedan en una línea."""
     return t.split(" ", 1)
 
-# Tiras verticales del índice (recorte central), para no cargar 31 fotos grandes
+# Miniaturas cuadradas del índice (recorte central), para no cargar las fotos grandes
 def tira(name, cx=0.5):
     """cx: punto horizontal de la foto (0 a 1) que debe quedar en el centro de la tira."""
     src = os.path.join(REPO, "img", name)
@@ -182,10 +182,11 @@ def tira(name, cx=0.5):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im = Image.open(src).convert("RGB")
     w, h = im.size
-    cw = min(w, round(h * 0.56))
-    x0 = max(0, min(w - cw, round(cx * w - cw / 2)))
-    im = im.crop((x0, 0, x0 + cw, h))
-    im.thumbnail((840, 1500))      # la lista va a cuatro tiras por fila: hasta ~450 px de ancho en pantalla
+    lado = min(w, h)               # recorte cuadrado: la lista va a cuatro por fila, hasta ~450 px de ancho en pantalla
+    x0 = max(0, min(w - lado, round(cx * w - lado / 2)))
+    y0 = (h - lado) // 2
+    im = im.crop((x0, y0, x0 + lado, y0 + lado))
+    im.thumbnail((900, 900))
     im.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
     img(name)                       # la foto completa sigue en la lista de imágenes
     return "/" + dst_rel
@@ -304,7 +305,7 @@ def filtro_tipos(col, lang):
     return f'<nav class="filtro" aria-label="{e(t["filtro"])}">' + "".join(b) + "</nav>"
 
 def indice(col, lang, limite=None):
-    """Índice de proyectos en tiras verticales, como la página PROYECTOS del portafolio."""
+    """Índice de proyectos en miniaturas cuadradas, cuatro por fila."""
     t = T[lang]
     items = col[:limite] if limite else col
     cards = []

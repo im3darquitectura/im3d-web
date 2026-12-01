@@ -96,7 +96,8 @@ El sitio sigue la línea del Portafolio IM3D 2026: fondo blanco, PT Mono en todo
 grises casi negros y el logo en su color original (`img/logo-im3d.png`).
 
 - Cada foto va a todo lo ancho con una franja blanca de rótulo debajo (casa, ubicación y folio).
-- La página de proyectos es un índice de tiras verticales numeradas.
+- La página de proyectos es un índice de miniaturas cuadradas numeradas, cuatro por fila
+  (tres en pantallas medianas y dos en celular).
 - Cada proyecto abre con una ficha tipográfica (nombre grande y datos) junto a la foto principal.
 - PT Mono se sirve desde `fuentes/` (licencia SIL OFL en `fuentes/LICENCIA-PT-Mono.txt`),
   así que el sitio ya no depende de Google Fonts.
