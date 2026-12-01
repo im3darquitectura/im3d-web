@@ -78,6 +78,7 @@ TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas
     ("Diseño", "Design"), ("Tipo", "Type"), ("Estado", "Status"), ("Fecha", "Date"), ("Fotografía", "Photography"),
     ("Vivienda Unifamiliar", "Single-Family Home"), ("Vivienda Multifamiliar", "Multi-Family Housing"),
     ("Pesebreras", "Stables"), ("Picadero", "Riding Arena"), ("Consultorio", "Medical Office"), ("Obra construida", "Built"),
+    ("Apartamento", "Apartment"), ("Local comercial", "Retail Space"), ("Edificio deportivo", "Sports Building"),
     ("Contáctanos", "Contact us"), ("Teléfono", "Phone"), ("Correo Electrónico", "Email"), ("Correo", "Email"),
     ("Nombre", "Name"), ("Celular", "Mobile"), ("Mensaje", "Message"), ("Enviar", "Send"),
 ]
