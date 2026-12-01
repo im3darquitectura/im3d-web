@@ -65,10 +65,14 @@ en "Activate" una sola vez.
 
 ### Filtro por tipo de proyecto
 
-La página de proyectos tiene un filtro (Todos · Vivienda Unifamiliar · Hotel…). Los botones salen solos de la línea
-**Tipo** de cada ficha: para que un proyecto aparezca en otro grupo basta cambiarle el tipo en `fuente/data.json`.
-Si el tipo es nuevo, agrega su traducción a la tabla `TRAD` de `fuente/gen.py` para la versión en inglés.
-Un enlace como `/proyectos/#hotel` abre la página ya filtrada.
+La página de proyectos tiene un filtro por grupos (Todos · Vivienda Unifamiliar · Vivienda Multifamiliar ·
+Interiorismo · Comercial · Hotelería · Institucional). Cada proyecto conserva en su ficha el **Tipo** exacto
+(Bar, Hostal, Consultorio…) y la tabla `GRUPOS` de `fuente/gen.py` dice en qué grupo del filtro cae cada tipo.
+
+- Para pasar un proyecto a otro grupo, cámbiale el tipo en `fuente/data.json`.
+- Si el tipo es nuevo, agrégalo a un grupo en `GRUPOS` y pon su traducción en la tabla `TRAD` (versión en inglés).
+  Un tipo que no esté en ningún grupo aparece como un botón propio.
+- Un enlace como `/proyectos/#hoteleria` abre la página ya filtrada.
 
 ### Casas construidas
 

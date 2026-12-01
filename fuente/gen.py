@@ -81,6 +81,7 @@ TRAD = [   # etiquetas y valores de las fichas y del formulario (las más largas
     ("Vivienda Unifamiliar", "Single-Family Home"), ("Vivienda Multifamiliar", "Multi-Family Housing"),
     ("Pesebreras", "Stables"), ("Picadero", "Riding Arena"), ("Consultorio", "Medical Office"), ("Obra construida", "Built"),
     ("Apartamento", "Apartment"), ("Local comercial", "Retail Space"), ("Edificio deportivo", "Sports Building"),
+    ("Oficinas", "Offices"), ("Vivero", "Plant Nursery"), ("Hostal", "Hostel"), ("Terraza", "Terrace"), ("Plazoleta", "Plaza"),
     ("Contáctanos", "Contact us"), ("Teléfono", "Phone"), ("Correo Electrónico", "Email"), ("Correo", "Email"),
     ("Nombre", "Name"), ("Celular", "Mobile"), ("Mensaje", "Message"), ("Enviar", "Send"),
 ]
@@ -267,12 +268,28 @@ def tipo_de(uri):
 def slug_tipo(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+GRUPOS = [   # grupos del filtro de proyectos (es, en) y los tipos de ficha que reúne cada uno
+    (("Vivienda Unifamiliar", "Single-Family Home"), ["Vivienda Unifamiliar"]),
+    (("Vivienda Multifamiliar", "Multi-Family Housing"), ["Vivienda Multifamiliar"]),
+    (("Interiorismo", "Interior Design"), ["Apartamento", "Oficinas", "Consultorio", "Terraza"]),
+    (("Comercial", "Commercial"), ["Rooftop", "Bar", "Vivero", "Local comercial"]),
+    (("Hotelería", "Hospitality"), ["Hotel", "Hostal"]),
+    (("Institucional", "Institutional"), ["Edificio deportivo", "Plazoleta"]),
+]
+def grupo_de(uri, lang):
+    """Grupo del filtro al que pertenece un proyecto, según el Tipo de su ficha en español."""
+    t = tipo_de(uri if lang == "es" else EN2ES.get(uri, uri))
+    for (ges, gen_), tipos in GRUPOS:
+        if t in tipos:
+            return ges if lang == "es" else gen_
+    return t if lang == "es" else traduce(t)
+
 def filtro_tipos(col, lang):
     """Fila de filtros de la página de proyectos: un botón por cada tipo que haya en las fichas."""
     t = T[lang]
     cuenta = {}
     for c in col:
-        k = tipo_de(c[0])
+        k = grupo_de(c[0], lang)
         if k: cuenta[k] = cuenta.get(k, 0) + 1
     orden = sorted(cuenta, key=lambda k: (-cuenta[k], k))
     if len(orden) < 2:
@@ -294,7 +311,7 @@ def indice(col, lang, limite=None):
         nombre = "<br>".join(e(x) for x in nombre_lineas(title))
         meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
         cards.append(
-            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(tipo_de(suri))}"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
+            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(grupo_de(suri, lang))}"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
             f'<span class="tira-num"><span>{i:02d}</span>{tag}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
     return '<div class="indice">' + "\n".join(cards) + "</div>"
 
