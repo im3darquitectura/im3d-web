@@ -28,7 +28,7 @@ images = {}
 PREVIEW = os.environ.get("PREVIEW") == "1"   # usar las imágenes remotas (solo para previsualizar)
 def img(name, folder="page"):
     local = f"img/{name}"
-    if name.startswith("obra-"):                 # fotos de obra: viven solo en el repositorio
+    if name.startswith(("obra-", "r-")):         # fotos de obra y renders nuevos: viven solo en el repositorio
         return "/" + local
     images[local] = CDN + f"{folder}/{name}"
     return images[local] if PREVIEW else "/" + local
