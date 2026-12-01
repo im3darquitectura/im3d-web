@@ -15,6 +15,11 @@ import copy, json, os, re, shutil, html
 import unicodedata
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+def _version(rel):
+    """Huella corta del archivo: va en el enlace (?v=...) para que el navegador no se quede con la versión anterior."""
+    import hashlib
+    return hashlib.md5(open(os.path.join(ROOT, "static", rel), "rb").read()).hexdigest()[:8]
+VER_CSS, VER_JS = _version("css/estilo.css"), _version("js/sitio.js")
 REPO = os.path.dirname(ROOT)
 OUT = os.path.join(ROOT, "site")
 CDN = "https://dkemhji6i1k0x.cloudfront.net/000_clients/913095/"
@@ -224,7 +229,7 @@ def layout(uri, title, body, lang, extra_class=""):
 <link rel="icon" href="{FAVICON_ICO}">
 <link rel="apple-touch-icon" href="{FAVICON_PNG}">
 <link rel="preload" href="/fuentes/PTMono-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/css/estilo.css">
+<link rel="stylesheet" href="/css/estilo.css?v={VER_CSS}">
 </head>
 <body class="{extra_class}">
 <header class="cabecera">
@@ -245,7 +250,7 @@ def layout(uri, title, body, lang, extra_class=""):
   <img alt="">
   <button class="lb-next" aria-label="Siguiente">&#8250;</button>
 </div>
-<script src="/js/sitio.js" defer></script>
+<script src="/js/sitio.js?v={VER_JS}" defer></script>
 </body>
 </html>
 """
