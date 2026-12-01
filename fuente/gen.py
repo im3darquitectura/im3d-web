@@ -42,13 +42,13 @@ T = {
     "es": dict(
         items=[("INICIO", "/"), ("PROYECTOS", "/proyectos/"), ("ESTUDIO", "/estudio/"), ("CONTACTO", "/contacto/"), ("EN", "/home/")],
         footer="© 2025 IM3D Arquitectura | TODOS LOS DERECHOS RESERVADOS", lang="es",
-        desc="Estudio de Arquitectura e interiorismo especializado en visualización 3D",
+        desc="Estudio de arquitectura",
         inicio="/", proyectos="/proyectos/", contacto="/contacto/",
-        hero="ESTUDIO DE ARQUITECTURA", hero_sub="INTERIORISMO · VISUALIZACIÓN 3D",
+        hero="ESTUDIO DE ARQUITECTURA", hero_sub="",
         ver_proyectos="VER PROYECTOS", ver_proyecto="VER PROYECTO", ver_todos="VER TODOS LOS PROYECTOS",
         proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS",
         ubicacion="UBICACIÓN", anterior="ANTERIOR", siguiente="SIGUIENTE", todos="TODOS LOS PROYECTOS",
-        intro="Estudio de arquitectura e interiorismo especializado en visualización 3D.",
+        intro="Estudio de arquitectura.",
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
         nf="Página no encontrada", menu="Menú",
         construida="CONSTRUIDA", obra="OBRA CONSTRUIDA", fotos="FOTOGRAFÍAS", proy_cap="PROYECTO", visual="VISUALIZACIÓN 3D",
@@ -57,13 +57,13 @@ T = {
     "en": dict(
         items=[("HOME", "/home/"), ("PROJECTS", "/projects/"), ("STUDIO", "/studio/"), ("CONTACT", "/contact/"), ("ES", "/")],
         footer="© 2025 IM3D Arquitectura | ALL RIGHTS RESERVED.", lang="en",
-        desc="Architecture and interior design studio specialized in 3D visualization",
+        desc="Architecture studio",
         inicio="/home/", proyectos="/projects/", contacto="/contact/",
-        hero="ARCHITECTURE STUDIO", hero_sub="INTERIOR DESIGN · 3D VISUALIZATION",
+        hero="ARCHITECTURE STUDIO", hero_sub="",
         ver_proyectos="VIEW PROJECTS", ver_proyecto="VIEW PROJECT", ver_todos="VIEW ALL PROJECTS",
         proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS",
         ubicacion="LOCATION", anterior="PREVIOUS", siguiente="NEXT", todos="ALL PROJECTS",
-        intro="Architecture and interior design studio specialized in 3D visualization.",
+        intro="Architecture studio.",
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
         nf="Page not found", menu="Menu",
         construida="BUILT", obra="BUILT WORK", fotos="PHOTOGRAPHS", proy_cap="PROJECT", visual="3D VISUALIZATION",
@@ -295,11 +295,12 @@ def render_inicio(uri, page, lang):
         cls = "banda banda-hero" if i == 1 else "banda"
         parts.append(f'<section class="lamina"><a class="{cls}" href="{href}"><img src="{img(s["img"])}"{foco} loading="{"eager" if i == 1 else "lazy"}" alt="{e(nombre)}"></a>')
         if i == 1:
+            sub = f'<span class="hero-sub">{e(t["hero_sub"])}</span>' if t["hero_sub"] else ""
             parts.append(
-                f'<div class="franja franja-hero"><div class="franja-izq"><b class="hero-titulo">{e(t["hero"])}</b><span class="hero-sub">{e(t["hero_sub"])}</span></div>'
+                f'<div class="franja franja-hero"><div class="franja-izq"><b class="hero-titulo">{e(t["hero"])}</b>{sub}</div>'
                 f'<div class="franja-der"><a class="hero-ir" href="{t["proyectos"]}">{e(t["ver_proyectos"])} <span aria-hidden="true">→</span></a><span class="hero-sub">{e(t["sede"])}</span></div></div>')
         parts.append(franja(izq, f"{i:02d}", enlace=enlace) + "</section>")
-    parts.append(f'<section class="seccion">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}", t["intro"])}'
+    parts.append(f'<section class="seccion">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}")}'
                  + indice(col, lang, 12) +
                  f'<p class="seccion-mas"><a href="{t["proyectos"]}">{e(t["ver_todos"])} <span aria-hidden="true">→</span></a></p></section>')
     return "\n".join(parts)
