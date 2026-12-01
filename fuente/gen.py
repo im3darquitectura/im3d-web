@@ -168,8 +168,9 @@ def nombre_lineas(t):
     return t.split(" ", 1)
 
 # Miniaturas cuadradas del índice (recorte central), para no cargar las fotos grandes
-def tira(name, cx=0.5):
-    """cx: punto horizontal de la foto (0 a 1) que debe quedar en el centro de la tira."""
+def tira(name, cx=0.5, cy=0.5, z=1.0):
+    """cx, cy: punto de la foto (0 a 1) que queda en el centro de la miniatura.
+       z: lado del recorte como fracción del lado corto de la foto (1 = todo el alto; menos = más cerca)."""
     src = os.path.join(REPO, "img", name)
     dst_rel = f"img/tiras/{os.path.splitext(name)[0]}.jpg"
     if PREVIEW or not os.path.exists(src):
@@ -182,9 +183,9 @@ def tira(name, cx=0.5):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im = Image.open(src).convert("RGB")
     w, h = im.size
-    lado = min(w, h)               # recorte cuadrado: la lista va a cuatro por fila, hasta ~450 px de ancho en pantalla
+    lado = round(min(w, h) * max(0.3, min(1.0, z)))    # recorte cuadrado: la lista va a cuatro por fila
     x0 = max(0, min(w - lado, round(cx * w - lado / 2)))
-    y0 = (h - lado) // 2
+    y0 = max(0, min(h - lado, round(cy * h - lado / 2)))
     im = im.crop((x0, y0, x0 + lado, y0 + lado))
     im.thumbnail((900, 900))
     im.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
@@ -311,13 +312,13 @@ def indice(col, lang, limite=None):
     cards = []
     for i, c in enumerate(items, 1):
         suri, title, thumb = c[:3]
-        cx = c[3] if len(c) > 3 else 0.5
+        foco = (list(c[3:6]) + [0.5, 0.5, 1.0][len(c[3:6]):])     # cx, cy, z de la miniatura
         tag = ""     # las obras construidas van primero en la lista, sin etiqueta
         f = ficha(suri)
         nombre = "<br>".join(e(x) for x in nombre_lineas(title))
         meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
         cards.append(
-            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(grupo_de(suri, lang))}"><span class="tira-img"><img src="{tira(thumb, cx)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
+            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(grupo_de(suri, lang))}"><span class="tira-img"><img src="{tira(thumb, *foco)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
             f'<span class="tira-num"><span>{i:02d}</span>{tag}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
     return '<div class="indice">' + "\n".join(cards) + "</div>"
 

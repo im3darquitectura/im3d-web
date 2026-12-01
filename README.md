@@ -59,7 +59,7 @@ en "Activate" una sola vez.
   misma entrada de `data.json`: cada texto es `[español, inglés]`.
 - Para un proyecto nuevo: subir las fotos a `img/`, añadir la entrada en `data.json`
   (lista `proyectos` + página con galería) y regenerar. `gen.py` crea solo la tira
-  vertical del índice en `img/tiras/` (necesita Pillow: `pip install pillow`).
+  cuadrada del índice en `img/tiras/` (necesita Pillow: `pip install pillow`).
 - Estilos: `fuente/static/css/estilo.css` (se copia a `css/estilo.css` al generar).
   Menú móvil y visor de fotos: `fuente/static/js/sitio.js`.
 
@@ -86,8 +86,9 @@ En `data.json`:
   (el último dato es el punto que debe quedar visible al recortarla).
 - Una imagen puede traer un cuarto dato: `{"fila": "f1"}` la pone en la misma lámina que sus
   vecinas con igual `fila`; `{"foco": "50% 90%"}` fija qué parte se conserva al recortarla a 2:1.
-- En la lista `proyectos`, el cuarto dato de cada casa (0 a 1) es el punto horizontal de la foto
-  que queda en el centro de la tira del índice.
+- En la lista `proyectos` cada entrada es `[dirección, nombre, foto, cx, cy, z]`: la foto de la miniatura
+  y su encuadre. `cx` y `cy` (0 a 1) son el punto de la foto que queda en el centro del cuadrado y `z` es el
+  tamaño del recorte (1 = todo el alto de la foto; 0.7 = más cerca). Si faltan, se usa el centro y `z` = 1.
 - Cada portada del inicio dice en `"uri"` a qué proyecto lleva y en `"foco"` qué punto conservar.
 
 ## 6. Estética (rediseño de noviembre de 2026)
