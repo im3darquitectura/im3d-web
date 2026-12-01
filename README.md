@@ -49,8 +49,23 @@ en "Activate" una sola vez.
 
 ## 5. Editar el sitio después
 
-- Textos y proyectos: editar `data.json` (en la carpeta `fuente/`) y correr `python3 gen.py`,
-  o editar directamente el `index.html` de cada carpeta.
+- Textos y proyectos: editar `data.json` (en la carpeta `fuente/`), correr `python3 gen.py`
+  dentro de `fuente/` y copiar el resultado a la raíz con `cp -r site/. ..`
+  (o editar directamente el `index.html` de cada carpeta).
 - Para un proyecto nuevo: subir las fotos a `img/`, añadir la entrada en `data.json`
-  (lista de proyectos + página con galería) y regenerar.
-- Estilos: `css/estilo.css`. Menú móvil y visor de fotos: `js/sitio.js`.
+  (lista de proyectos + página con galería) y regenerar. `gen.py` crea solo la tira
+  vertical del índice en `img/tiras/` (necesita Pillow: `pip install pillow`).
+- Estilos: `fuente/static/css/estilo.css` (se copia a `css/estilo.css` al generar).
+  Menú móvil y visor de fotos: `js/sitio.js`.
+
+## 6. Estética (rediseño de noviembre de 2026)
+
+El sitio sigue la línea del Portafolio IM3D 2026: fondo blanco, PT Mono en todo,
+grises casi negros y el logo en su color original (`img/logo-im3d.png`).
+
+- Cada foto va a todo lo ancho con una franja blanca de rótulo debajo (casa, ubicación y folio).
+- La página de proyectos es un índice de tiras verticales numeradas.
+- Cada proyecto abre con una ficha tipográfica (nombre grande y datos) junto a la foto principal.
+- PT Mono se sirve desde `fuentes/` (licencia SIL OFL en `fuentes/LICENCIA-PT-Mono.txt`),
+  así que el sitio ya no depende de Google Fonts.
+- Los rótulos de las portadas del inicio se definen en `PORTADAS`, dentro de `fuente/gen.py`.
