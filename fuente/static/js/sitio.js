@@ -1,4 +1,4 @@
-/* IM3D Arquitectura — menú móvil, lightbox de galerías, filtro de proyectos y mensaje del formulario */
+/* IM3D Arquitectura — menú móvil, lightbox de galerías, filtro de proyectos, recorrido 360° y mensaje del formulario */
 (function () {
   // Menú móvil
   var btn = document.querySelector('.menu-btn');
@@ -80,6 +80,21 @@
     if (location.hash) filtrar(delHash(), false);
     window.addEventListener('hashchange', function () { filtrar(delHash(), false); });
   }
+
+  // Recorrido 360°: el visor se carga solo cuando el visitante lo pide
+  Array.prototype.forEach.call(document.querySelectorAll('.tour'), function (caja) {
+    var boton = caja.querySelector('.tour-inicio');
+    if (!boton) return;
+    boton.addEventListener('click', function () {
+      var visor = document.createElement('iframe');
+      visor.src = caja.getAttribute('data-tour');
+      visor.title = boton.getAttribute('aria-label') || '360';
+      visor.setAttribute('allowfullscreen', '');
+      visor.setAttribute('allow', 'fullscreen; accelerometer; gyroscope; magnetometer; xr-spatial-tracking');
+      caja.removeChild(boton);
+      caja.appendChild(visor);
+    });
+  });
 
   // Confirmación del formulario (?enviado=1)
   if (/[?&]enviado=1/.test(location.search)) {

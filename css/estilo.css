@@ -68,6 +68,18 @@ a.banda:hover img { transform: scale(1.015); }
 .capitulo span { font-size: 9px; letter-spacing: .26em; color: var(--suave); white-space: nowrap; }
 .lamina + .capitulo { margin-top: 18px; border-top: 1px solid var(--linea); }
 
+/* Recorrido 360° incrustado en la página del proyecto */
+#recorrido { scroll-margin-top: var(--cabecera); }
+.tour { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - var(--cabecera) - var(--franja)); max-height: calc(100svh - var(--cabecera) - var(--franja)); overflow: hidden; background: var(--tinta); }
+.tour iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tour-inicio { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+.tour-inicio img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); transition: filter .4s, transform .9s cubic-bezier(.2, .6, .2, 1); }
+.tour-inicio:hover img, .tour-inicio:focus-visible img { filter: brightness(.38); transform: scale(1.015); }
+.tour-boton { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 20px; font-size: 11px; font-weight: 700; letter-spacing: .34em; white-space: nowrap; }
+.tour-boton i { position: relative; width: 68px; height: 68px; border: 1px solid #fff; border-radius: 50%; }
+.tour-boton i::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+.dato-ir { border-bottom: 1px solid var(--tinta); padding-bottom: 1px; }
+.dato-ir:hover { opacity: .6; }
 .franja {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   min-height: var(--franja); padding: 6px var(--margen); background: var(--blanco);
@@ -230,6 +242,8 @@ a.banda:hover img { transform: scale(1.015); }
   .franja-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
   .franja-hero .franja-der { align-items: flex-start; }
   .indice { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
+  .tour { aspect-ratio: 4 / 5; }
+  .tour-boton { font-size: 10px; letter-spacing: .28em; }
   .estudio-cols { grid-template-columns: 1fr; gap: 44px; }
   .estudio-frase { margin: 44px 0 52px; }
   .estudio-aire { height: 44px; }

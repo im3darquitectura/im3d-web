@@ -63,6 +63,13 @@ en "Activate" una sola vez.
 - Estilos: `fuente/static/css/estilo.css` (se copia a `css/estilo.css` al generar).
   Menú móvil y visor de fotos: `fuente/static/js/sitio.js`.
 
+### Recorrido 360° en la página de un proyecto
+
+Si un proyecto tiene recorrido virtual publicado (por ejemplo `https://im3darquitectura.github.io/CASABU/`),
+en `fuente/data.json` se agrega a su página el dato `"tour": "<dirección del recorrido>"`. Con eso la página
+muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°: una foto con
+el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
+
 ### Filtro por tipo de proyecto
 
 La página de proyectos tiene un filtro por grupos (Todos · Vivienda Unifamiliar · Vivienda Multifamiliar ·

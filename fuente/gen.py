@@ -53,7 +53,8 @@ T = {
         hero="ESTUDIO DE ARQUITECTURA", hero_sub="",
         ver_proyectos="VER PROYECTOS", ver_proyecto="VER PROYECTO", ver_todos="VER TODOS LOS PROYECTOS",
         proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS", filtro_todos="Todos", filtro="Tipo de proyecto",
-        ubicacion="UBICACIÓN", anterior="ANTERIOR", siguiente="SIGUIENTE", todos="TODOS LOS PROYECTOS",
+        ubicacion="UBICACIÓN", tour="RECORRIDO 360°", tour_sub="VISITA VIRTUAL", tour_ini="INICIAR RECORRIDO", tour_ver="Ver recorrido", tour_full="PANTALLA COMPLETA",
+        anterior="ANTERIOR", siguiente="SIGUIENTE", todos="TODOS LOS PROYECTOS",
         intro="Estudio de arquitectura.",
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
         nf="Página no encontrada", menu="Menú",
@@ -68,7 +69,8 @@ T = {
         hero="ARCHITECTURE STUDIO", hero_sub="",
         ver_proyectos="VIEW PROJECTS", ver_proyecto="VIEW PROJECT", ver_todos="VIEW ALL PROJECTS",
         proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS", filtro_todos="All", filtro="Project type",
-        ubicacion="LOCATION", anterior="PREVIOUS", siguiente="NEXT", todos="ALL PROJECTS",
+        ubicacion="LOCATION", tour="360° TOUR", tour_sub="VIRTUAL TOUR", tour_ini="START TOUR", tour_ver="View tour", tour_full="FULL SCREEN",
+        anterior="PREVIOUS", siguiente="NEXT", todos="ALL PROJECTS",
         intro="Architecture studio.",
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
         nf="Page not found", menu="Menu",
@@ -403,6 +405,9 @@ def render_proyecto(uri, page, lang):
     nombre = "<br>".join(e(x) for x in nombre_lineas(f["titulo"]))
     filas = [(t["ubicacion"], lugar_largo(f["lugar"]))] + f["filas"] if f["lugar"] else f["filas"]
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
+    tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
+    if tour:
+        filas_html += f'<div class="dato"><dt>{e(t["tour"])}</dt><dd><a class="dato-ir" href="#recorrido">{e(t["tour_ver"])} <span aria-hidden="true">↓</span></a></dd></div>'
     # Foto de apertura: la de "abre" o, si no hay, la primera de la galería.
     # Si no está en la galería ("propia") se puede ampliar y también se muestra en el celular.
     ab = gal.get("abre") or list(f["fotos"][0][:3]) + [None]
@@ -452,6 +457,15 @@ def render_proyecto(uri, page, lang):
                     for i, g in fila)
                 celdas = f'<div class="fila{" fila-obra" if fija else ""}" style="width:{ancho:.2f}%;aspect-ratio:{suma:.4f}">{cs}</div>'
             parts.append(f'<section class="lamina">{celdas}{franja(rot, f"{n:02d}")}</section>')
+    if tour:
+        # El visor no se carga hasta que el visitante lo pide: al abrir la página solo se ve la foto con el botón
+        parts.append(
+            f'<div class="capitulo" id="recorrido"><b>{e(t["tour"])}</b><span>{e(t["tour_sub"])}</span></div>'
+            f'<section class="lamina"><div class="tour" data-tour="{e(tour)}">'
+            f'<button type="button" class="tour-inicio" aria-label="{e(t["tour_ini"])}"><img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}" loading="lazy" alt="">'
+            f'<span class="tour-boton"><i aria-hidden="true"></i>{e(t["tour_ini"])}</span></button></div>'
+            f'<div class="franja"><div class="franja-izq">{rot}</div><div class="franja-der">'
+            f'<a class="franja-ir" href="{e(tour)}" target="_blank" rel="noopener">{e(t["tour_full"])} <span aria-hidden="true">↗</span></a><b class="folio">360°</b></div></div></section>')
     parts.append("</div>")
     if pos >= 0:
         a, s = col[pos - 1], col[(pos + 1) % len(col)]
