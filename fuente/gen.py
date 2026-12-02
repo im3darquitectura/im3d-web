@@ -393,6 +393,13 @@ def filas_fotos(fotos, base=0):
 def capitulo(izq, der):
     return f'<div class="capitulo"><b>{e(izq)}</b><span>{e(der)}</span></div>'
 
+def foco_apertura(w, h, cx, cy, caja=16 / 15):
+    """object-position para que el punto (cx, cy) de la foto quede centrado en la caja de apertura."""
+    def pos(c, vis):
+        return max(0, min(100, round(100 * (c - vis / 2) / (1 - vis)))) if vis < 1 else 50
+    asp = w / h
+    return f"{pos(cx, caja / asp) if asp > caja else 50}% {pos(cy, asp / caja) if asp < caja else 50}%"
+
 def render_proyecto(uri, page, lang):
     t = T[lang]
     f = ficha(uri)
@@ -408,9 +415,15 @@ def render_proyecto(uri, page, lang):
     tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
     if tour:
         filas_html += f'<div class="dato"><dt>{e(t["tour"])}</dt><dd><a class="dato-ir" href="#recorrido">{e(t["tour_ver"])} <span aria-hidden="true">↓</span></a></dd></div>'
-    # Foto de apertura: la de "abre" o, si no hay, la primera de la galería.
+    # Foto de apertura: la misma de la miniatura de la lista (que va de primera en la galería), con su mismo punto
+    # de foco. Si el proyecto no está en la lista: la de "abre" o, si no hay, la primera de la galería.
     # Si no está en la galería ("propia") se puede ampliar y también se muestra en el celular.
-    ab = gal.get("abre") or list(f["fotos"][0][:3]) + [None]
+    mini = col[pos] if pos >= 0 else None
+    gm = next((g for g in f["fotos"] if mini and g[0] == mini[2]), None)
+    if gm:
+        ab = list(gm[:3]) + [foco_apertura(gm[1], gm[2], *(list(mini[3:5]) + [0.5, 0.5])[:2])]
+    else:
+        ab = gal.get("abre") or list(f["fotos"][0][:3]) + [None]
     propia = ab[0] not in {g[0] for g in f["fotos"]}
     foco = f' style="object-position:{ab[3]}"' if ab[3] else ""
     ab_img = f'<img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}"{foco} alt="{e(f["titulo"])}">'

@@ -89,8 +89,9 @@ En `data.json`:
 - `"construida": true` en la página del proyecto.
 - En su galería, `"obra": N` dice cuántas de las primeras imágenes de `g` son fotografías
   (archivos `img/obra-<casa>-NN.jpg`); después de ellas van los renders, bajo el rótulo PROYECTO.
-- `"abre": [archivo, ancho, alto, "x% y%"]` es la foto que acompaña la ficha de apertura
-  (el último dato es el punto que debe quedar visible al recortarla).
+- La foto que abre la página de cada proyecto (junto a la ficha) es la misma de su miniatura en la lista
+  `proyectos`, con su mismo punto de foco. Esa foto debe ir de primera en la galería `g`, para que en el
+  celular (donde la foto de apertura no se repite) también sea la primera que se ve.
 - Una imagen puede traer un cuarto dato: `{"fila": "f1"}` la pone en la misma lámina que sus
   vecinas con igual `fila`; `{"foco": "50% 90%"}` fija qué parte se conserva al recortarla a 2:1.
 - En la lista `proyectos` cada entrada es `[dirección, nombre, foto, cx, cy, z]`: la foto de la miniatura
