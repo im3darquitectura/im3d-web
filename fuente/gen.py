@@ -415,9 +415,10 @@ def render_proyecto(uri, page, lang):
     tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
     if tour:
         filas_html += f'<div class="dato"><dt>{e(t["tour"])}</dt><dd><a class="dato-ir" href="#recorrido">{e(t["tour_ver"])} <span aria-hidden="true">↓</span></a></dd></div>'
-    # Foto de apertura: la misma de la miniatura de la lista (que va de primera en la galería), con su mismo punto
-    # de foco. Si el proyecto no está en la lista: la de "abre" o, si no hay, la primera de la galería.
-    # Si no está en la galería ("propia") se puede ampliar y también se muestra en el celular.
+    # Foto de apertura: la misma de la miniatura de la lista, con su mismo punto de foco (la galería conserva su orden).
+    # Si el proyecto no está en la lista: la de "abre" o, si no hay, la primera de la galería.
+    # Si no está en la galería ("propia") se puede ampliar. En el celular solo se muestra cuando no es la primera
+    # foto de la galería, para no repetirla.
     mini = col[pos] if pos >= 0 else None
     gm = next((g for g in f["fotos"] if mini and g[0] == mini[2]), None)
     if gm:
@@ -429,7 +430,8 @@ def render_proyecto(uri, page, lang):
     ab_img = f'<img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}"{foco} alt="{e(f["titulo"])}">'
     ab_html = (f'<a class="apertura-foto foto" href="{img(ab[0])}">{ab_img}</a>' if propia
                else f'<div class="apertura-foto">{ab_img}</div>')
-    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}">
+    movil = propia or ab[0] != f["fotos"][0][0]
+    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}">
   <div class="apertura-panel">
     <div class="apertura-top"><span>{e(t['proyecto'])} {num}</span><span>{num} / {total}</span></div>
     <div class="apertura-centro">

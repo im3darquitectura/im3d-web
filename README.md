@@ -90,8 +90,8 @@ En `data.json`:
 - En su galería, `"obra": N` dice cuántas de las primeras imágenes de `g` son fotografías
   (archivos `img/obra-<casa>-NN.jpg`); después de ellas van los renders, bajo el rótulo PROYECTO.
 - La foto que abre la página de cada proyecto (junto a la ficha) es la misma de su miniatura en la lista
-  `proyectos`, con su mismo punto de foco. Esa foto debe ir de primera en la galería `g`, para que en el
-  celular (donde la foto de apertura no se repite) también sea la primera que se ve.
+  `proyectos`, con su mismo punto de foco. La galería `g` conserva su propio orden; en el celular la foto
+  de apertura solo se muestra cuando no coincide con la primera de la galería, para no repetirla.
 - Una imagen puede traer un cuarto dato: `{"fila": "f1"}` la pone en la misma lámina que sus
   vecinas con igual `fila`; `{"foco": "50% 90%"}` fija qué parte se conserva al recortarla a 2:1.
 - En la lista `proyectos` cada entrada es `[dirección, nombre, foto, cx, cy, z]`: la foto de la miniatura

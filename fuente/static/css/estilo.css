@@ -216,8 +216,8 @@ a.banda:hover img { transform: scale(1.015); }
   .apertura-pie { display: none; }
   .apertura-foto { aspect-ratio: 3 / 2; max-height: none; }
   .proyecto .apertura-foto { display: none; }   /* en pantallas angostas la misma foto abre la galería */
-  .proyecto .apertura-propia .apertura-foto { display: block; aspect-ratio: auto; }   /* salvo que sea una foto que no está en la galería */
-  .proyecto .apertura-propia .apertura-foto img { height: auto; }
+  .proyecto .apertura-propia .apertura-foto, .proyecto .apertura-movil .apertura-foto { display: block; aspect-ratio: auto; }   /* salvo que sea una foto que no está en la galería */
+  .proyecto .apertura-propia .apertura-foto img, .proyecto .apertura-movil .apertura-foto img { height: auto; }
   .apertura-contacto .apertura-foto { min-height: 0; aspect-ratio: 3 / 2; }
 }
 @media (max-width: 760px) {
