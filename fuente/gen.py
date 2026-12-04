@@ -44,7 +44,7 @@ def img(name, folder="page"):
 
 LOGO = "/img/logo-im3d.png"                      # logo en su color original, para fondo blanco
 img("913095UH02ypYh.png", "file")               # (logo blanco anterior: se conserva en img/)
-img("32x32-91309542cNJvja.ico", "file"); img("196x196-91309542cNJvja.jpg", "file")      # (íconos azules anteriores: se conservan en img/)
+img("32x32-91309542cNJvja.ico", "file"); img("196x196-91309542cNJvja.jpg", "file")      # (direcciones del ícono anterior: ahora traen el ícono nuevo, por si quedó guardada la página vieja)
 FAVICON_ICO = "/img/icono-im3d.ico"              # ícono de la pestaña: logo azul sobre fondo blanco (fuente/static/img)
 FAVICON_PNG = "/img/icono-im3d-180.png"          # el mismo para la pantalla de inicio del celular
 
@@ -618,6 +618,10 @@ for d in ("css", "js", "fuentes"):
 os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
 for f in os.listdir(os.path.join(ROOT, "static", "img")):
     shutil.copy(os.path.join(ROOT, "static", "img", f), os.path.join(OUT, "img", f))
+# Íconos también en la raíz: el celular y algunos navegadores los buscan ahí sin leer la página
+for _o, _d in (("icono-im3d-180.png", "apple-touch-icon.png"), ("icono-im3d-180.png", "apple-touch-icon-precomposed.png"),
+               ("icono-im3d.ico", "favicon.ico")):
+    shutil.copy(os.path.join(ROOT, "static", "img", _o), os.path.join(OUT, _d))
 open(os.path.join(OUT, "CNAME"), "w").write(DOMAIN + "\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
