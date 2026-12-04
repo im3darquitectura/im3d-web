@@ -198,8 +198,28 @@ def tira(name, cx=0.5, cy=0.5, z=1.0):
     return "/" + dst_rel
 
 # --------------------------------------------------------------------------
+SITIO = "https://www.im3darquitectura.com"
+MINI = {c[0]: c for c in _es["proyectos"]["S"][0]["c"]}       # proyecto → su entrada en la lista (foto y encuadre de la miniatura)
+
+def imagen_compartir(uri):
+    """Imagen que sale al compartir el enlace (WhatsApp, etc.): en un proyecto, su miniatura de la lista;
+       en las demás páginas, el logo azul sobre fondo blanco (fuente/static/img/compartir-im3d.png)."""
+    c = MINI.get(EN2ES.get(uri, uri))
+    if c and not PREVIEW:
+        src = os.path.join(REPO, "img", c[2])
+        try:
+            from PIL import Image
+            w, h = Image.open(src).size
+            z = (list(c[3:6]) + [0.5, 0.5, 1.0][len(c[3:6]):])[2]
+            lado = min(900, round(min(w, h) * max(0.3, min(1.0, z))))      # mismo recorte que hace tira()
+            return f"{SITIO}/img/tiras/{os.path.splitext(c[2])[0]}.jpg", lado, lado, "image/jpeg"
+        except Exception:
+            pass
+    return f"{SITIO}/img/compartir-im3d.png", 1200, 630, "image/png"
+
 def layout(uri, title, body, lang, extra_class=""):
     t = T[lang]
+    og = imagen_compartir(uri)
     cur = "/" if uri in ("inicio", "proyectos") else "/home/" if uri == "projects" else f"/{uri}/"
     otro = ES2EN.get(uri) if lang == "es" else EN2ES.get(uri)      # la misma página en el otro idioma
     alternas = ""
@@ -233,6 +253,13 @@ def layout(uri, title, body, lang, extra_class=""):
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{og[0]}">
+<meta property="og:image:type" content="{og[3]}">
+<meta property="og:image:width" content="{og[1]}">
+<meta property="og:image:height" content="{og[2]}">
+<meta property="og:image:alt" content="{e(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og[0]}">
 <link rel="icon" href="{FAVICON_ICO}">
 <link rel="apple-touch-icon" href="{FAVICON_PNG}">
 <link rel="preload" href="/fuentes/PTMono-Regular.woff" as="font" type="font/woff" crossorigin>

@@ -75,6 +75,12 @@ Si un proyecto tiene varios recorridos, el valor es una lista: `[["<dirección>"
 Con eso la página muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°:
 una foto con el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
 
+### Imagen al compartir un enlace
+
+Al compartir un enlace (WhatsApp, redes), cada proyecto muestra su miniatura de la lista (`img/tiras/…`) y las demás
+páginas muestran el logo azul sobre fondo blanco: `fuente/static/img/compartir-im3d.png` (1200 × 630). Lo arma
+`imagen_compartir()` en `fuente/gen.py`.
+
 ### Página de cada proyecto
 
 - La ficha solo muestra ubicación, área y fotografía (las que el proyecto tenga en `data.json`).
