@@ -77,6 +77,8 @@ números. `/proyectos/` y `/projects/` muestran la misma lista (se conservan par
 
 Al pasar el cursor por una miniatura aparece el logo blanco del proyecto si existe el archivo
 `fuente/static/img/logo-<dirección en español>.png` (por ejemplo `logo-casavc-es.png`): PNG blanco con fondo transparente.
+Casi todos salen de la lámina de portada de la presentación de cada proyecto; los de los proyectos que no tienen esa
+lámina se dibujaron en el mismo lenguaje (alzado abstracto de la casa).
 
 ### Casas construidas
 

@@ -124,7 +124,7 @@ a.banda:hover img { transform: scale(1.015); }
 .tira { display: flex; flex-direction: column; min-width: 0; }
 .tira-img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--relleno); }
 .tira-logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(22, 26, 29, .58); opacity: 0; transition: opacity .35s; }
-.tira-img .tira-logo img { width: 46%; height: 36%; object-fit: contain; transform: none; }
+.tira-img .tira-logo img { width: 28%; height: 22%; object-fit: contain; transform: none; }
 .tira:hover .tira-logo, .tira:focus-visible .tira-logo { opacity: 1; }
 @media (hover: none) { .tira-logo { display: none; } }
 .tira-img img { width: 100%; height: 100%; object-fit: cover; }
