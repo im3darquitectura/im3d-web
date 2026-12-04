@@ -44,8 +44,9 @@ def img(name, folder="page"):
 
 LOGO = "/img/logo-im3d.png"                      # logo en su color original, para fondo blanco
 img("913095UH02ypYh.png", "file")               # (logo blanco anterior: se conserva en img/)
-FAVICON_ICO = img("32x32-91309542cNJvja.ico", "file")
-FAVICON_PNG = img("196x196-91309542cNJvja.jpg", "file")
+img("32x32-91309542cNJvja.ico", "file"); img("196x196-91309542cNJvja.jpg", "file")      # (íconos azules anteriores: se conservan en img/)
+FAVICON_ICO = "/img/icono-im3d.ico"              # ícono de la pestaña: logo azul sobre fondo blanco (fuente/static/img)
+FAVICON_PNG = "/img/icono-im3d-180.png"          # el mismo para la pantalla de inicio del celular
 
 T = {
     "es": dict(
@@ -203,7 +204,7 @@ MINI = {c[0]: c for c in _es["proyectos"]["S"][0]["c"]}       # proyecto → su 
 
 def imagen_compartir(uri):
     """Imagen que sale al compartir el enlace (WhatsApp, etc.): en un proyecto, su miniatura de la lista;
-       en las demás páginas, el logo azul sobre fondo blanco (fuente/static/img/compartir-im3d.png)."""
+       en las demás páginas, el logo azul sobre fondo blanco, en pequeño (fuente/static/img/compartir-im3d-256.png)."""
     c = MINI.get(EN2ES.get(uri, uri))
     if c and not PREVIEW:
         src = os.path.join(REPO, "img", c[2])
@@ -212,10 +213,10 @@ def imagen_compartir(uri):
             w, h = Image.open(src).size
             z = (list(c[3:6]) + [0.5, 0.5, 1.0][len(c[3:6]):])[2]
             lado = min(900, round(min(w, h) * max(0.3, min(1.0, z))))      # mismo recorte que hace tira()
-            return f"{SITIO}/img/tiras/{os.path.splitext(c[2])[0]}.jpg", lado, lado, "image/jpeg"
+            return f"{SITIO}/img/tiras/{os.path.splitext(c[2])[0]}.jpg", lado, lado, "image/jpeg", "summary_large_image"
         except Exception:
             pass
-    return f"{SITIO}/img/compartir-im3d.png", 1200, 630, "image/png"
+    return f"{SITIO}/img/compartir-im3d-256.png", 256, 256, "image/png", "summary"      # pequeña a propósito: WhatsApp la muestra como recuadro al lado del título
 
 def layout(uri, title, body, lang, extra_class=""):
     t = T[lang]
@@ -258,9 +259,10 @@ def layout(uri, title, body, lang, extra_class=""):
 <meta property="og:image:width" content="{og[1]}">
 <meta property="og:image:height" content="{og[2]}">
 <meta property="og:image:alt" content="{e(title)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{og[4]}">
 <meta name="twitter:image" content="{og[0]}">
-<link rel="icon" href="{FAVICON_ICO}">
+<link rel="icon" href="{FAVICON_ICO}" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icono-im3d-192.png">
 <link rel="apple-touch-icon" href="{FAVICON_PNG}">
 <link rel="preload" href="/fuentes/PTMono-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/css/estilo.css?v={VER_CSS}">

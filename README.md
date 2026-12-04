@@ -78,7 +78,8 @@ una foto con el botón INICIAR RECORRIDO (el visor solo se carga cuando el visit
 ### Imagen al compartir un enlace
 
 Al compartir un enlace (WhatsApp, redes), cada proyecto muestra su miniatura de la lista (`img/tiras/…`) y las demás
-páginas muestran el logo azul sobre fondo blanco: `fuente/static/img/compartir-im3d.png` (1200 × 630). Lo arma
+páginas muestran el logo azul sobre fondo blanco: `fuente/static/img/compartir-im3d-256.png`. Es de 256 × 256 a propósito:
+con una imagen de menos de 300 px de ancho WhatsApp muestra la vista previa pequeña, con el recuadro al lado del título. Lo arma
 `imagen_compartir()` en `fuente/gen.py`.
 
 ### Página de cada proyecto
