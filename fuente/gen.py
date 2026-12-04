@@ -28,6 +28,7 @@ TINTA = "#1f1f1f"
 
 data = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
 TEXTOS = json.load(open(os.path.join(ROOT, "textos.json"), encoding="utf-8"))   # texto corto de cada proyecto: [español, inglés]
+SKETCHES = json.load(open(os.path.join(ROOT, "sketches.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "sketches.json")) else {}
 
 # --------------------------------------------------------------------------
 # Imágenes (url remota -> ruta local)
@@ -391,8 +392,8 @@ def render_proyecto(uri, page, lang):
     filas = [(t["ubicacion"], lugar_largo(f["lugar"])), (t["area"], f["area"]), (t["fotografia"], foto)]
     texto = TEXTOS.get(EN2ES.get(uri, uri))
     texto_html = f'<p class="apertura-texto">{e(texto[0 if lang == "es" else 1])}</p>' if texto else ""
-    # Sketch del proyecto (opcional): "sketch": [png transparente, jpg para ampliar, ancho, alto]. Va debajo del texto, al ancho de la ficha.
-    sk = page.get("sketch") or data.get(EN2ES.get(uri, uri), {}).get("sketch")
+    # Sketch del proyecto (opcional), en fuente/sketches.json: "dirección": [png transparente, jpg para ampliar, ancho, alto]. Va debajo del texto, al ancho de la ficha.
+    sk = SKETCHES.get(EN2ES.get(uri, uri))
     sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
                    f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
