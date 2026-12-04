@@ -391,7 +391,7 @@ def render_proyecto(uri, page, lang):
     filas = [(t["ubicacion"], lugar_largo(f["lugar"])), (t["area"], f["area"]), (t["fotografia"], foto)]
     texto = TEXTOS.get(EN2ES.get(uri, uri))
     texto_html = f'<p class="apertura-texto">{e(texto[0 if lang == "es" else 1])}</p>' if texto else ""
-    # Sketch del proyecto (opcional): "sketch": [png transparente, jpg para ampliar, ancho, alto]. Va en una esquina de la ficha.
+    # Sketch del proyecto (opcional): "sketch": [png transparente, jpg para ampliar, ancho, alto]. Va debajo del texto, al ancho de la ficha.
     sk = page.get("sketch") or data.get(EN2ES.get(uri, uri), {}).get("sketch")
     sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
                    f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
@@ -415,7 +415,7 @@ def render_proyecto(uri, page, lang):
     ab_html = (f'<a class="apertura-foto foto" href="{img(ab[0])}">{ab_img}</a>' if propia
                else f'<div class="apertura-foto">{ab_img}</div>')
     movil = propia or ab[0] != f["fotos"][0][0]
-    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}">
+    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}{' apertura-con-sketch' if sk else ''}">
   <div class="apertura-panel">
     <div class="apertura-top"><span>{e(t['proyecto'])}</span><span>IM3D ARQUITECTURA</span></div>
     <div class="apertura-centro">
@@ -423,8 +423,8 @@ def render_proyecto(uri, page, lang):
       <i class="regla"></i>
       <dl class="datos">{filas_html}</dl>
       {texto_html}
+      {sketch_html}
     </div>
-    {sketch_html}
     <div class="apertura-pie"><span>IM3D ARQUITECTURA</span></div>
   </div>
   {ab_html}
