@@ -481,7 +481,10 @@ def render_estudio(uri, page, lang):
     servicios = "".join(
         f'<div class="dato"><dt>{e(nombre[k])}</dt><dd>{"<br>".join(e(x[k]) for x in items)}</dd></div>'
         for nombre, items in s["servicios"])
-    frase = f'<p class="estudio-frase">{e(s["frase"][k])}</p>' if s.get("frase") else '<div class="estudio-aire"></div>'
+    frase = f'<p class="estudio-frase">{e(s["frase"][k])}</p>' if s.get("frase") else ""
+    if s.get("texto"):                      # párrafo de presentación del estudio: [español, inglés]
+        frase += f'<p class="estudio-texto">{e(s["texto"][k])}</p>'
+    frase = frase or '<div class="estudio-aire"></div>'
     return f"""<section class="seccion estudio-pagina">
   {cabeza_seccion(page["T"], "IM3D ARQUITECTURA")}
   {frase}
