@@ -68,6 +68,8 @@ en "Activate" una sola vez.
 Los recorridos virtuales (3DVista, cada uno publicado en su propio repositorio de GitHub Pages, por ejemplo
 `https://im3darquitectura.github.io/CASABU/`) se registran en `fuente/tours.json`:
 `"dirección en español del proyecto": "<dirección del recorrido>"`. Vale para la página en español y la de inglés.
+Si un proyecto tiene varios recorridos, el valor es una lista: `[["<dirección>", "", ""], ["<dirección>", "LOFT", "LOFT"]]`
+(dirección, nombre en español, nombre en inglés); el nombre sale junto al rótulo RECORRIDO 360° y bajo el botón.
 Con eso la página muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°:
 una foto con el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
 

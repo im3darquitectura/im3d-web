@@ -398,8 +398,10 @@ def render_proyecto(uri, page, lang):
     sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
                    f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
-    tour = TOURS.get(EN2ES.get(uri, uri)) or page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene (igual en español e inglés)
-    if tour:
+    tour = TOURS.get(EN2ES.get(uri, uri)) or page.get("tour")        # recorrido(s) 360° del proyecto, si tiene (igual en español e inglés)
+    # una dirección, o una lista de [dirección, nombre en español, nombre en inglés] cuando el proyecto tiene varios recorridos
+    tours = [[tour, "", ""]] if isinstance(tour, str) else [list(x) + ["", ""] for x in (tour or [])]
+    if tours:
         filas_html += f'<div class="dato"><dt>{e(t["tour"])}</dt><dd><a class="dato-ir" href="#recorrido">{e(t["tour_ver"])} <span aria-hidden="true">↓</span></a></dd></div>'
     # Foto de apertura: la misma de la miniatura de la lista, con su mismo punto de foco (la galería conserva su orden).
     # Si el proyecto no está en la lista: la de "abre" o, si no hay, la primera de la galería.
@@ -460,15 +462,18 @@ def render_proyecto(uri, page, lang):
                     for i, g in fila)
                 celdas = f'<div class="fila{" fila-obra" if fija else ""}" style="width:{ancho:.2f}%;aspect-ratio:{suma:.4f}">{cs}</div>'
             parts.append(f'<section class="lamina">{celdas}</section>')   # sin rótulo bajo las fotos
-    if tour:
+    for n, (tdir, tes, ten, *_) in enumerate(tours):
         # El visor no se carga hasta que el visitante lo pide: al abrir la página solo se ve la foto con el botón
+        tnom = (tes if lang == "es" else (ten or tes)).strip()
+        tcab = t["tour"] + (" · " + tnom if tnom else "")
+        tid = ' id="recorrido"' if n == 0 else ""
         parts.append(
-            f'<div class="capitulo" id="recorrido"><b>{e(t["tour"])}</b><span>{e(t["tour_sub"])}</span></div>'
-            f'<section class="lamina"><div class="tour" data-tour="{e(tour)}">'
-            f'<button type="button" class="tour-inicio" aria-label="{e(t["tour_ini"])}"><img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}" loading="lazy" alt="">'
-            f'<span class="tour-boton"><i aria-hidden="true"></i>{e(t["tour_ini"])}</span></button></div>'
+            f'<div class="capitulo"{tid}><b>{e(tcab)}</b><span>{e(t["tour_sub"])}</span></div>'
+            f'<section class="lamina"><div class="tour" data-tour="{e(tdir)}">'
+            f'<button type="button" class="tour-inicio" aria-label="{e(t["tour_ini"] + (" · " + tnom if tnom else ""))}"><img src="{img(ab[0])}" width="{ab[1]}" height="{ab[2]}" loading="lazy" alt="">'
+            f'<span class="tour-boton"><i aria-hidden="true"></i>{e(t["tour_ini"])}{"<small>" + e(tnom) + "</small>" if tnom else ""}</span></button></div>'
             f'<div class="franja"><div class="franja-izq">{rot}</div><div class="franja-der">'
-            f'<a class="franja-ir" href="{e(tour)}" target="_blank" rel="noopener">{e(t["tour_full"])} <span aria-hidden="true">↗</span></a><b class="folio">360°</b></div></div></section>')
+            f'<a class="franja-ir" href="{e(tdir)}" target="_blank" rel="noopener">{e(t["tour_full"])} <span aria-hidden="true">↗</span></a><b class="folio">360°</b></div></div></section>')
     parts.append("</div>")
     if pos >= 0:
         a, s = col[pos - 1], col[(pos + 1) % len(col)]

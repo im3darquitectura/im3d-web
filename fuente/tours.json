@@ -13,7 +13,19 @@
  "casamr-es": "https://im3darquitectura.github.io/CASAMR/",
  "casass-es": "https://im3darquitectura.github.io/CASASS/",
  "casaguadual-es": "https://im3darquitectura.github.io/CASAGUADUAL/",
- "casavc-es": "https://im3darquitectura.github.io/CASAVC/",
+ "casavc-es": [
+  [
+   "https://im3darquitectura.github.io/CASAVC/",
+   "",
+   ""
+  ],
+  [
+   "https://im3darquitectura.github.io/LOFTVC/",
+   "LOFT",
+   "LOFT"
+  ]
+ ],
  "casa36-es": "https://im3darquitectura.github.io/CASA36/",
- "casaela-es": "https://im3darquitectura.github.io/CASAELA/"
+ "casaela-es": "https://im3darquitectura.github.io/CASAELA/",
+ "casa192-es": "https://im3darquitectura.github.io/CASAMARPER/"
 }
