@@ -172,6 +172,9 @@ a.banda:hover img { transform: scale(1.015); }
 .dato { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
 .dato dt { font-size: 8.5px; letter-spacing: .2em; color: var(--suave); overflow-wrap: anywhere; }
 .dato dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.apertura-sketch { display: block; align-self: flex-end; width: clamp(130px, 44%, 270px); margin: 0 0 14px; opacity: .92; transition: opacity .2s; }
+.apertura-sketch:hover { opacity: 1; }
+.apertura-sketch img { display: block; width: 100%; height: auto; }
 .apertura-texto { margin: 28px 0 0; max-width: 46ch; font-size: 11.5px; line-height: 1.85; color: var(--gris); }
 .apertura-foto { display: block; aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
 .apertura-foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -226,6 +229,7 @@ a.banda:hover img { transform: scale(1.015); }
   .apertura { grid-template-columns: 1fr; }
   .apertura-centro { padding: 34px 0 28px; }
   .apertura-pie { display: none; }
+  .apertura-sketch { width: 62%; margin: 0 0 26px; }
   .apertura-foto { aspect-ratio: 3 / 2; max-height: none; }
   .proyecto .apertura-foto { display: none; }   /* en pantallas angostas la misma foto abre la galería */
   .proyecto .apertura-propia .apertura-foto, .proyecto .apertura-movil .apertura-foto { display: block; aspect-ratio: auto; }   /* salvo que sea una foto que no está en la galería */

@@ -391,6 +391,10 @@ def render_proyecto(uri, page, lang):
     filas = [(t["ubicacion"], lugar_largo(f["lugar"])), (t["area"], f["area"]), (t["fotografia"], foto)]
     texto = TEXTOS.get(EN2ES.get(uri, uri))
     texto_html = f'<p class="apertura-texto">{e(texto[0 if lang == "es" else 1])}</p>' if texto else ""
+    # Sketch del proyecto (opcional): "sketch": [png transparente, jpg para ampliar, ancho, alto]. Va en una esquina de la ficha.
+    sk = page.get("sketch") or data.get(EN2ES.get(uri, uri), {}).get("sketch")
+    sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
+                   f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
     tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
     if tour:
@@ -420,6 +424,7 @@ def render_proyecto(uri, page, lang):
       <dl class="datos">{filas_html}</dl>
       {texto_html}
     </div>
+    {sketch_html}
     <div class="apertura-pie"><span>IM3D ARQUITECTURA</span></div>
   </div>
   {ab_html}

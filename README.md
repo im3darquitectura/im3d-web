@@ -75,6 +75,7 @@ el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide)
 - La ficha solo muestra ubicación, área y fotografía (las que el proyecto tenga en `data.json`).
 - El texto corto de cada proyecto está en `fuente/textos.json`: `"dirección en español": ["texto en español", "texto en inglés"]`.
 - Las fotos van sin rótulo debajo.
+- Sketch (opcional): `"sketch": [png transparente, jpg para ampliar, ancho, alto]` en la página del proyecto; sale en la esquina de la ficha y se amplía al tocarlo. Los archivos van en `fuente/static/img/`.
 
 ### Inicio y lista de proyectos
 
