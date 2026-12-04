@@ -29,6 +29,7 @@ TINTA = "#1f1f1f"
 data = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
 TEXTOS = json.load(open(os.path.join(ROOT, "textos.json"), encoding="utf-8"))   # texto corto de cada proyecto: [español, inglés]
 SKETCHES = json.load(open(os.path.join(ROOT, "sketches.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "sketches.json")) else {}
+TOURS = json.load(open(os.path.join(ROOT, "tours.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "tours.json")) else {}      # recorridos 360° (3DVista) por proyecto: dirección en español → dirección del recorrido
 
 # --------------------------------------------------------------------------
 # Imágenes (url remota -> ruta local)
@@ -397,7 +398,7 @@ def render_proyecto(uri, page, lang):
     sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
                    f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
-    tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
+    tour = TOURS.get(EN2ES.get(uri, uri)) or page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene (igual en español e inglés)
     if tour:
         filas_html += f'<div class="dato"><dt>{e(t["tour"])}</dt><dd><a class="dato-ir" href="#recorrido">{e(t["tour_ver"])} <span aria-hidden="true">↓</span></a></dd></div>'
     # Foto de apertura: la misma de la miniatura de la lista, con su mismo punto de foco (la galería conserva su orden).

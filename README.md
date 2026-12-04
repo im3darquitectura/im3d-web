@@ -65,10 +65,11 @@ en "Activate" una sola vez.
 
 ### Recorrido 360° en la página de un proyecto
 
-Si un proyecto tiene recorrido virtual publicado (por ejemplo `https://im3darquitectura.github.io/CASABU/`),
-en `fuente/data.json` se agrega a su página el dato `"tour": "<dirección del recorrido>"`. Con eso la página
-muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°: una foto con
-el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
+Los recorridos virtuales (3DVista, cada uno publicado en su propio repositorio de GitHub Pages, por ejemplo
+`https://im3darquitectura.github.io/CASABU/`) se registran en `fuente/tours.json`:
+`"dirección en español del proyecto": "<dirección del recorrido>"`. Vale para la página en español y la de inglés.
+Con eso la página muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°:
+una foto con el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
 
 ### Página de cada proyecto
 
