@@ -70,16 +70,13 @@ en `fuente/data.json` se agrega a su página el dato `"tour": "<dirección del r
 muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°: una foto con
 el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
 
-### Filtro por tipo de proyecto
+### Inicio y lista de proyectos
 
-La página de proyectos tiene un filtro por grupos (Todos · Vivienda Unifamiliar · Vivienda Multifamiliar ·
-Interiorismo · Comercial · Hotelería · Institucional). Cada proyecto conserva en su ficha el **Tipo** exacto
-(Bar, Hostal, Consultorio…) y la tabla `GRUPOS` de `fuente/gen.py` dice en qué grupo del filtro cae cada tipo.
+El inicio (`/` y `/home/`) es directamente la lista de proyectos: solo las miniaturas, sin título, filtro, nombres ni
+números. `/proyectos/` y `/projects/` muestran la misma lista (se conservan para los enlaces viejos).
 
-- Para pasar un proyecto a otro grupo, cámbiale el tipo en `fuente/data.json`.
-- Si el tipo es nuevo, agrégalo a un grupo en `GRUPOS` y pon su traducción en la tabla `TRAD` (versión en inglés).
-  Un tipo que no esté en ningún grupo aparece como un botón propio.
-- Un enlace como `/proyectos/#hoteleria` abre la página ya filtrada.
+Al pasar el cursor por una miniatura aparece el logo blanco del proyecto si existe el archivo
+`fuente/static/img/logo-<dirección en español>.png` (por ejemplo `logo-casavc-es.png`): PNG blanco con fondo transparente.
 
 ### Casas construidas
 

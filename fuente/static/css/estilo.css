@@ -104,7 +104,7 @@ a.banda:hover img { transform: scale(1.015); }
 
 /* ---------- Secciones tipográficas e índice en tiras ---------- */
 .seccion { padding: clamp(40px, 6vw, 84px) var(--margen) clamp(36px, 5vw, 70px); }
-.seccion-indice { min-height: calc(100vh - var(--cabecera) - 60px); }
+.seccion-indice { min-height: calc(100vh - var(--cabecera) - 60px); padding-top: var(--margen); }
 .seccion-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1.5px solid var(--tinta); }
 .seccion-cabeza h1 { font-size: clamp(16px, 1.7vw, 22px); letter-spacing: .42em; text-transform: uppercase; }
 .seccion-cabeza span { font-size: 9px; letter-spacing: .28em; color: var(--gris); white-space: nowrap; }
@@ -119,9 +119,14 @@ a.banda:hover img { transform: scale(1.015); }
 .filtro button:hover { color: var(--tinta); }
 .filtro button.activo { color: var(--tinta); font-weight: 700; border-bottom-color: var(--tinta); }
 .tira[hidden] { display: none; }
-.indice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 14px; margin-top: 30px; }
+.indice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tira { display: flex; flex-direction: column; min-width: 0; }
-.tira-img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--relleno); }
+.tira-img { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--relleno); }
+.tira-logo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(22, 26, 29, .58); opacity: 0; transition: opacity .35s; }
+.tira-img .tira-logo img { width: 44%; height: 44%; object-fit: contain; transform: none; }
+.tira:hover .tira-logo, .tira:focus-visible .tira-logo { opacity: 1; }
+@media (hover: none) { .tira-logo { display: none; } }
 .tira-img img { width: 100%; height: 100%; object-fit: cover; }
 .tira:hover .tira-img img { transform: scale(1.04); }
 .tira-num { margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 9px; letter-spacing: .2em; color: var(--suave); }
@@ -241,7 +246,7 @@ a.banda:hover img { transform: scale(1.015); }
   .rotulo-nombre { font-size: 10px; letter-spacing: .28em; }
   .franja-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
   .franja-hero .franja-der { align-items: flex-start; }
-  .indice { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
+  .indice { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .tour { aspect-ratio: 4 / 5; }
   .tour-boton { font-size: 10px; letter-spacing: .28em; }
   .estudio-cols { grid-template-columns: 1fr; gap: 44px; }

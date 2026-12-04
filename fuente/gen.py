@@ -46,10 +46,10 @@ FAVICON_PNG = img("196x196-91309542cNJvja.jpg", "file")
 
 T = {
     "es": dict(
-        items=[("INICIO", "/"), ("PROYECTOS", "/proyectos/"), ("ESTUDIO", "/estudio/"), ("CONTACTO", "/contacto/"), ("EN", "/home/")],
+        items=[("PROYECTOS", "/"), ("ESTUDIO", "/estudio/"), ("CONTACTO", "/contacto/"), ("EN", "/home/")],
         footer="© 2025 IM3D Arquitectura | TODOS LOS DERECHOS RESERVADOS", lang="es",
         desc="Estudio de arquitectura",
-        inicio="/", proyectos="/proyectos/", contacto="/contacto/",
+        inicio="/", proyectos="/", contacto="/contacto/",
         hero="ESTUDIO DE ARQUITECTURA", hero_sub="",
         ver_proyectos="VER PROYECTOS", ver_proyecto="VER PROYECTO", ver_todos="VER TODOS LOS PROYECTOS",
         proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS", filtro_todos="Todos", filtro="Tipo de proyecto",
@@ -62,10 +62,10 @@ T = {
         equipo="EQUIPO", servicios="SERVICIOS",
     ),
     "en": dict(
-        items=[("HOME", "/home/"), ("PROJECTS", "/projects/"), ("STUDIO", "/studio/"), ("CONTACT", "/contact/"), ("ES", "/")],
+        items=[("PROJECTS", "/home/"), ("STUDIO", "/studio/"), ("CONTACT", "/contact/"), ("ES", "/")],
         footer="© 2025 IM3D Arquitectura | ALL RIGHTS RESERVED.", lang="en",
         desc="Architecture studio",
-        inicio="/home/", proyectos="/projects/", contacto="/contact/",
+        inicio="/home/", proyectos="/home/", contacto="/contact/",
         hero="ARCHITECTURE STUDIO", hero_sub="",
         ver_proyectos="VIEW PROJECTS", ver_proyecto="VIEW PROJECT", ver_todos="VIEW ALL PROJECTS",
         proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS", filtro_todos="All", filtro="Project type",
@@ -197,7 +197,7 @@ def tira(name, cx=0.5, cy=0.5, z=1.0):
 # --------------------------------------------------------------------------
 def layout(uri, title, body, lang, extra_class=""):
     t = T[lang]
-    cur = "/" if uri == "inicio" else f"/{uri}/"
+    cur = "/" if uri in ("inicio", "proyectos") else "/home/" if uri == "projects" else f"/{uri}/"
     otro = ES2EN.get(uri) if lang == "es" else EN2ES.get(uri)      # la misma página en el otro idioma
     alternas = ""
     if otro:
@@ -308,20 +308,18 @@ def filtro_tipos(col, lang):
     return f'<nav class="filtro" aria-label="{e(t["filtro"])}">' + "".join(b) + "</nav>"
 
 def indice(col, lang, limite=None):
-    """Índice de proyectos en miniaturas cuadradas, cuatro por fila."""
-    t = T[lang]
+    """Índice de proyectos: miniaturas cuadradas, cuatro por fila, sin nombre ni número.
+       Al pasar el cursor aparece el logo blanco del proyecto: fuente/static/img/logo-<dirección en español>.png."""
     items = col[:limite] if limite else col
     cards = []
     for i, c in enumerate(items, 1):
         suri, title, thumb = c[:3]
         foco = (list(c[3:6]) + [0.5, 0.5, 1.0][len(c[3:6]):])     # cx, cy, z de la miniatura
-        tag = ""     # las obras construidas van primero en la lista, sin etiqueta
-        f = ficha(suri)
-        nombre = "<br>".join(e(x) for x in nombre_lineas(title))
-        meta = "".join(f"<span>{e(x)}</span>" for x in (f["lugar"][0] if f["lugar"] else "", f["area"]) if x)
+        logo = f"logo-{EN2ES.get(suri, suri)}.png"
+        capa = (f'<span class="tira-logo"><img src="/img/{logo}" alt="" loading="lazy"></span>'
+                if os.path.exists(os.path.join(ROOT, "static", "img", logo)) else "")
         cards.append(
-            f'<a class="tira" href="/{suri}/" data-tipo="{slug_tipo(grupo_de(suri, lang))}"><span class="tira-img"><img src="{tira(thumb, *foco)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}"></span>'
-            f'<span class="tira-num"><span>{i:02d}</span>{tag}</span><b class="tira-nombre">{nombre}</b><span class="tira-meta">{meta}</span></a>')
+            f'<a class="tira" href="/{suri}/" aria-label="{e(title)}"><span class="tira-img"><img src="{tira(thumb, *foco)}" loading="{"eager" if i <= 8 else "lazy"}" alt="{e(title)}">{capa}</span></a>')
     return '<div class="indice">' + "\n".join(cards) + "</div>"
 
 def cabeza_seccion(titulo, derecha, intro=""):
@@ -329,38 +327,15 @@ def cabeza_seccion(titulo, derecha, intro=""):
     return f'<div class="seccion-cabeza"><h1>{e(titulo)}</h1><span>{e(derecha)}</span></div>{i}'
 
 def render_inicio(uri, page, lang):
-    t = T[lang]
-    covers = [s for s in page["S"] if s["t"] == "cover"]
+    """El inicio es directamente la lista de proyectos."""
     col = data["proyectos" if lang == "es" else "projects"]["S"][0]["c"]
-    parts = []
-    for i, s in enumerate(covers, 1):
-        foco = f' style="object-position:{s["foco"]}"' if s.get("foco") else ""
-        dest = s.get("uri")
-        if dest:
-            dest = dest if lang == "es" else ES2EN[dest]
-            f = ficha(dest)
-            nombre, href = f["titulo"], f"/{dest}/"
-            izq, enlace = rotulo(nombre, lugar_corto(f["lugar"])), (t["ver_proyecto"], href)
-        else:
-            izq, enlace, href = rotulo("IM3D ARQUITECTURA"), (t["ver_proyectos"], t["proyectos"]), t["proyectos"]
-            nombre = "IM3D Arquitectura"
-        cls = "banda banda-hero" if i == 1 else "banda"
-        parts.append(f'<section class="lamina"><a class="{cls}" href="{href}"><img src="{img(s["img"])}"{foco} loading="{"eager" if i == 1 else "lazy"}" alt="{e(nombre)}"></a>')
-        if i == 1:
-            sub = f'<span class="hero-sub">{e(t["hero_sub"])}</span>' if t["hero_sub"] else ""
-            parts.append(
-                f'<div class="franja franja-hero"><div class="franja-izq"><b class="hero-titulo">{e(t["hero"])}</b>{sub}</div>'
-                f'<div class="franja-der"><a class="hero-ir" href="{t["proyectos"]}">{e(t["ver_proyectos"])} <span aria-hidden="true">→</span></a><span class="hero-sub">{e(t["sede"])}</span></div></div>')
-        parts.append(franja(izq, f"{i:02d}", enlace=enlace) + "</section>")
-    parts.append(f'<section class="seccion">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}")}'
-                 + indice(col, lang, 12) +
-                 f'<p class="seccion-mas"><a href="{t["proyectos"]}">{e(t["ver_todos"])} <span aria-hidden="true">→</span></a></p></section>')
-    return "\n".join(parts)
+    return f'<section class="seccion seccion-indice"><h1 class="oculto">IM3D Arquitectura</h1>{indice(col, lang)}</section>'
 
 def render_coleccion(uri, page, lang):
+    """/proyectos/ y /projects/: la misma lista del inicio, sin título, frase ni filtro."""
     t = T[lang]
     col = page["S"][0]["c"]
-    return f'<section class="seccion seccion-indice">{cabeza_seccion(t["proyectos_t"], f"{len(col):02d} {t["n_proy"]}", t["intro"])}{filtro_tipos(col, lang)}{indice(col, lang)}</section>'
+    return f'<section class="seccion seccion-indice"><h1 class="oculto">{e(t["proyectos_t"])}</h1>{indice(col, lang)}</section>'
 
 def extra(g):
     """Datos opcionales de una foto: {"fila": id} la agrupa con sus vecinas; {"foco": "x% y%"} fija el recorte."""
@@ -433,7 +408,7 @@ def render_proyecto(uri, page, lang):
     movil = propia or ab[0] != f["fotos"][0][0]
     parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}">
   <div class="apertura-panel">
-    <div class="apertura-top"><span>{e(t['proyecto'])} {num}</span><span>{num} / {total}</span></div>
+    <div class="apertura-top"><span>{e(t['proyecto'])}</span><span>IM3D ARQUITECTURA</span></div>
     <div class="apertura-centro">
       <h1 class="apertura-nombre">{nombre}</h1>
       <i class="regla"></i>
