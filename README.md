@@ -70,6 +70,12 @@ en `fuente/data.json` se agrega a su página el dato `"tour": "<dirección del r
 muestra en la ficha el enlace «Ver recorrido» y, al final de la galería, el bloque RECORRIDO 360°: una foto con
 el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide) y el enlace PANTALLA COMPLETA.
 
+### Página de cada proyecto
+
+- La ficha solo muestra ubicación, área y fotografía (las que el proyecto tenga en `data.json`).
+- El texto corto de cada proyecto está en `fuente/textos.json`: `"dirección en español": ["texto en español", "texto en inglés"]`.
+- Las fotos van sin rótulo debajo.
+
 ### Inicio y lista de proyectos
 
 El inicio (`/` y `/home/`) es directamente la lista de proyectos: solo las miniaturas, sin título, filtro, nombres ni

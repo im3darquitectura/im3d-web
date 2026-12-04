@@ -27,6 +27,7 @@ DOMAIN = "www.im3darquitectura.com"
 TINTA = "#1f1f1f"
 
 data = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
+TEXTOS = json.load(open(os.path.join(ROOT, "textos.json"), encoding="utf-8"))   # texto corto de cada proyecto: [español, inglés]
 
 # --------------------------------------------------------------------------
 # Imágenes (url remota -> ruta local)
@@ -53,7 +54,7 @@ T = {
         hero="ESTUDIO DE ARQUITECTURA", hero_sub="",
         ver_proyectos="VER PROYECTOS", ver_proyecto="VER PROYECTO", ver_todos="VER TODOS LOS PROYECTOS",
         proyectos_t="PROYECTOS", proyecto="PROYECTO", n_proy="PROYECTOS", filtro_todos="Todos", filtro="Tipo de proyecto",
-        ubicacion="UBICACIÓN", tour="RECORRIDO 360°", tour_sub="VISITA VIRTUAL", tour_ini="INICIAR RECORRIDO", tour_ver="Ver recorrido", tour_full="PANTALLA COMPLETA",
+        ubicacion="UBICACIÓN", area="ÁREA", fotografia="FOTOGRAFÍA", tour="RECORRIDO 360°", tour_sub="VISITA VIRTUAL", tour_ini="INICIAR RECORRIDO", tour_ver="Ver recorrido", tour_full="PANTALLA COMPLETA",
         anterior="ANTERIOR", siguiente="SIGUIENTE", todos="TODOS LOS PROYECTOS",
         intro="Estudio de arquitectura.",
         contacto_t="CONTACTO", enviado="Gracias, tu mensaje fue enviado.", sede="Envigado, Antioquia · Colombia",
@@ -69,7 +70,7 @@ T = {
         hero="ARCHITECTURE STUDIO", hero_sub="",
         ver_proyectos="VIEW PROJECTS", ver_proyecto="VIEW PROJECT", ver_todos="VIEW ALL PROJECTS",
         proyectos_t="PROJECTS", proyecto="PROJECT", n_proy="PROJECTS", filtro_todos="All", filtro="Project type",
-        ubicacion="LOCATION", tour="360° TOUR", tour_sub="VIRTUAL TOUR", tour_ini="START TOUR", tour_ver="View tour", tour_full="FULL SCREEN",
+        ubicacion="LOCATION", area="AREA", fotografia="PHOTOGRAPHY", tour="360° TOUR", tour_sub="VIRTUAL TOUR", tour_ini="START TOUR", tour_ver="View tour", tour_full="FULL SCREEN",
         anterior="PREVIOUS", siguiente="NEXT", todos="ALL PROJECTS",
         intro="Architecture studio.",
         contacto_t="CONTACT", enviado="Thank you, your message was sent.", sede="Envigado, Antioquia · Colombia",
@@ -385,7 +386,11 @@ def render_proyecto(uri, page, lang):
     num = f"{pos + 1:02d}" if pos >= 0 else ""
     total = f"{len(uris):02d}"
     nombre = "<br>".join(e(x) for x in nombre_lineas(f["titulo"]))
-    filas = [(t["ubicacion"], lugar_largo(f["lugar"]))] + f["filas"] if f["lugar"] else f["filas"]
+    # La ficha solo lleva ubicación, área y fotografía (las que el proyecto tenga)
+    foto = next((v for k, v in f["filas"] if k.lower().startswith(("fotograf", "photograph"))), "")
+    filas = [(t["ubicacion"], lugar_largo(f["lugar"])), (t["area"], f["area"]), (t["fotografia"], foto)]
+    texto = TEXTOS.get(EN2ES.get(uri, uri))
+    texto_html = f'<p class="apertura-texto">{e(texto[0 if lang == "es" else 1])}</p>' if texto else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
     tour = page.get("tour")        # dirección del recorrido 360° del proyecto, si lo tiene
     if tour:
@@ -413,6 +418,7 @@ def render_proyecto(uri, page, lang):
       <h1 class="apertura-nombre">{nombre}</h1>
       <i class="regla"></i>
       <dl class="datos">{filas_html}</dl>
+      {texto_html}
     </div>
     <div class="apertura-pie"><span>IM3D ARQUITECTURA</span></div>
   </div>
@@ -446,7 +452,7 @@ def render_proyecto(uri, page, lang):
                     f'<a class="foto" href="{img(g[0])}" data-i="{i}" style="flex:{g[1] / g[2]:.4f} 1 0"><img src="{img(g[0])}" width="{g[1]}" height="{g[2]}" loading="lazy" alt="{e(f["titulo"])}"></a>'
                     for i, g in fila)
                 celdas = f'<div class="fila{" fila-obra" if fija else ""}" style="width:{ancho:.2f}%;aspect-ratio:{suma:.4f}">{cs}</div>'
-            parts.append(f'<section class="lamina">{celdas}{franja(rot, f"{n:02d}")}</section>')
+            parts.append(f'<section class="lamina">{celdas}</section>')   # sin rótulo bajo las fotos
     if tour:
         # El visor no se carga hasta que el visitante lo pide: al abrir la página solo se ve la foto con el botón
         parts.append(

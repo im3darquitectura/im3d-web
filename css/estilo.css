@@ -51,6 +51,7 @@ b { font-weight: 700; }
 
 /* ---------- Láminas: foto a todo lo ancho + franja blanca ---------- */
 .lamina { display: block; }
+.galeria .lamina + .lamina { margin-top: 14px; }
 .banda { display: block; aspect-ratio: 2 / 1; overflow: hidden; background: var(--relleno); }
 .banda img { width: 100%; height: 100%; object-fit: cover; }
 a.banda img, .fila .foto img, .tira-img img { transition: transform .9s cubic-bezier(.2, .6, .2, 1), opacity .3s; }
@@ -170,6 +171,7 @@ a.banda:hover img { transform: scale(1.015); }
 .dato { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
 .dato dt { font-size: 8.5px; letter-spacing: .2em; color: var(--suave); overflow-wrap: anywhere; }
 .dato dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.apertura-texto { margin: 28px 0 0; max-width: 46ch; font-size: 11.5px; line-height: 1.85; color: var(--gris); }
 .apertura-foto { display: block; aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
 .apertura-foto img { width: 100%; height: 100%; object-fit: cover; }
 .apertura-contacto .apertura-foto { aspect-ratio: auto; max-height: none; min-height: calc(100vh - var(--cabecera)); position: relative; }
