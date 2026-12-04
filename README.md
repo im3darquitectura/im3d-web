@@ -84,7 +84,7 @@ lámina se dibujaron en el mismo lenguaje (alzado abstracto de la casa).
 
 ### Casas construidas
 
-Las obras con fotografías reales van primero en la lista `proyectos` (sin etiqueta en el índice).
+La lista `proyectos` abre con cinco proyectos elegidos (Pisingos, IA, Game, RQ y RS); los demás van mezclados, obras construidas y proyectos juntos.
 En `data.json`:
 
 - `"construida": true` en la página del proyecto.
