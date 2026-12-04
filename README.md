@@ -75,7 +75,9 @@ el botón INICIAR RECORRIDO (el visor solo se carga cuando el visitante lo pide)
 El inicio (`/` y `/home/`) es directamente la lista de proyectos: solo las miniaturas, sin título, filtro, nombres ni
 números. `/proyectos/` y `/projects/` muestran la misma lista (se conservan para los enlaces viejos).
 
-Al pasar el cursor por una miniatura aparece el logo blanco del proyecto si existe el archivo
+El orden de la lista es mezclado (casas construidas entre los demás proyectos): al azar pero fijo.
+
+En pantallas táctiles (celular) el logo va siempre visible sobre la miniatura. En el computador, al pasar el cursor por una miniatura aparece el logo blanco del proyecto si existe el archivo
 `fuente/static/img/logo-<dirección en español>.png` (por ejemplo `logo-casavc-es.png`): PNG blanco con fondo transparente.
 Casi todos salen de la lámina de portada de la presentación de cada proyecto; los de los proyectos que no tienen esa
 lámina se dibujaron en el mismo lenguaje (alzado abstracto de la casa).
