@@ -261,8 +261,7 @@ def layout(uri, title, body, lang, extra_class=""):
 <meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="{og[4]}">
 <meta name="twitter:image" content="{og[0]}">
-<link rel="icon" href="{FAVICON_ICO}" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="/img/icono-im3d-192.png">
+<link rel="icon" href="{FAVICON_ICO}">
 <link rel="apple-touch-icon" href="{FAVICON_PNG}">
 <link rel="preload" href="/fuentes/PTMono-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/css/estilo.css?v={VER_CSS}">
