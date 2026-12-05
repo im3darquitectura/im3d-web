@@ -34,7 +34,7 @@ b { font-weight: 700; }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   height: var(--cabecera); padding: 0 var(--margen);
-  background: var(--blanco); border-bottom: 1px solid var(--linea);
+  background: var(--blanco); border-bottom: 1px solid transparent;      /* sin línea bajo la barra superior, en todo el sitio */
 }
 .logo img { height: 44px; width: auto; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
@@ -177,7 +177,6 @@ a.banda:hover img { transform: scale(1.015); }
 .tira-sketch { padding: clamp(10px, 2vw, 30px) var(--margen); }
 .tira-sketch img { display: block; width: 100%; height: auto; }
 .apertura-sin-linea { border-bottom: 0; }      /* sin línea entre la ficha y la tira del sketch */
-.proyecto .cabecera { border-bottom-color: transparent; }      /* en los proyectos, sin línea entre la barra superior y la ficha */
 .apertura-texto { margin: 28px 0 0; font-size: 11.5px; line-height: 1.85; color: var(--gris); }
 .apertura-foto { display: block; aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
 .apertura-foto img { width: 100%; height: 100%; object-fit: cover; }
