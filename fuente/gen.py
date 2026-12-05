@@ -451,7 +451,7 @@ def render_proyecto(uri, page, lang):
     ab_html = (f'<a class="apertura-foto foto" href="{img(ab[0])}">{ab_img}</a>' if propia
                else f'<div class="apertura-foto">{ab_img}</div>')
     movil = propia or ab[0] != f["fotos"][0][0]
-    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}">
+    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}{' apertura-sin-linea' if sk else ''}">
   <div class="apertura-panel">
     <div class="apertura-top"><span>{e(t['proyecto'])}</span><span>IM3D ARQUITECTURA</span></div>
     <div class="apertura-centro">
