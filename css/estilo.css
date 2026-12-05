@@ -173,14 +173,9 @@ a.banda:hover img { transform: scale(1.015); }
 .dato { display: grid; grid-template-columns: minmax(96px, 30%) 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
 .dato dt { font-size: 8.5px; letter-spacing: .2em; color: var(--suave); overflow-wrap: anywhere; }
 .dato dd { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
-.apertura-sketch { display: block; width: 100%; max-width: 560px; margin: 30px 0 0; opacity: .92; transition: opacity .2s; }
-.apertura-sketch:hover { opacity: 1; }
-.apertura-sketch img { display: block; width: 100%; height: auto; }
-/* proyecto con sketch: la ficha queda más alta que la foto, así que la foto se estira a toda la altura de la ficha */
-@media (min-width: 901px) {
-  .apertura-con-sketch .apertura-foto { position: relative; aspect-ratio: auto; max-height: none; min-height: calc(100vh - var(--cabecera)); }
-  .apertura-con-sketch .apertura-foto img { position: absolute; inset: 0; }
-}
+/* sketch en tira: planta y alzados en fila, a todo el ancho entre la ficha y la galería */
+.tira-sketch { padding: clamp(10px, 2vw, 30px) var(--margen); }
+.tira-sketch img { display: block; width: 100%; height: auto; }
 .apertura-texto { margin: 28px 0 0; font-size: 11.5px; line-height: 1.85; color: var(--gris); }
 .apertura-foto { display: block; aspect-ratio: 16 / 15; max-height: calc(100vh - var(--cabecera)); max-height: calc(100svh - var(--cabecera)); width: 100%; overflow: hidden; background: var(--relleno); align-self: stretch; }
 .apertura-foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -235,7 +230,11 @@ a.banda:hover img { transform: scale(1.015); }
   .apertura { grid-template-columns: 1fr; }
   .apertura-centro { padding: 34px 0 28px; }
   .apertura-pie { display: none; }
-  .apertura-sketch { max-width: none; margin: 26px 0 0; }
+  /* en pantallas angostas la tira conserva su altura y se recorre deslizando hacia los lados */
+  .tira-sketch { --alto: clamp(210px, 34vh, 300px); padding: 6px var(--margen); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tira-sketch::-webkit-scrollbar { display: none; }
+  /* se recorta el blanco de los extremos: la tira arranca y termina en el dibujo */
+  .tira-sketch img { max-width: none; height: var(--alto); width: calc(var(--alto) * var(--r, 4.82)); object-fit: cover; object-position: var(--pos, 50%) 50%; }
   .apertura-foto { aspect-ratio: 3 / 2; max-height: none; }
   .proyecto .apertura-foto { display: none; }   /* en pantallas angostas la misma foto abre la galería */
   .proyecto .apertura-propia .apertura-foto, .proyecto .apertura-movil .apertura-foto { display: block; aspect-ratio: auto; }   /* salvo que sea una foto que no está en la galería */

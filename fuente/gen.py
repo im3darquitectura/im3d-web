@@ -421,10 +421,14 @@ def render_proyecto(uri, page, lang):
     filas = [(t["ubicacion"], lugar_largo(f["lugar"])), (t["area"], f["area"]), (t["fotografia"], foto)]
     texto = TEXTOS.get(EN2ES.get(uri, uri))
     texto_html = f'<p class="apertura-texto">{e(texto[0 if lang == "es" else 1])}</p>' if texto else ""
-    # Sketch del proyecto (opcional), en fuente/sketches.json: "dirección": [png transparente, jpg para ampliar, ancho, alto]. Va debajo del texto, al ancho de la ficha.
+    # Sketch del proyecto (opcional), en fuente/sketches.json: "dirección": [png transparente, jpg, ancho, alto, margen izq., margen der.].
+    # Es una tira horizontal (planta y alzados en fila, 2560 x 531) que va a todo el ancho, entre la ficha y la galería;
+    # en celular conserva su altura y se recorre deslizando hacia los lados. Las arma scripts/tira_sketch.py.
     sk = SKETCHES.get(EN2ES.get(uri, uri))
-    sketch_html = (f'<a class="apertura-sketch" href="/img/{sk[1]}"><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
-                   f'alt="{e("Sketch · " + f["titulo"])}"></a>') if sk else ""
+    sk_css = (f' style="--r:{sk[2] / sk[3] * (1 - sk[4] - sk[5]):.4f};--pos:{100 * sk[4] / ((sk[4] + sk[5]) or 1):.1f}%"'
+              if sk and len(sk) > 5 else "")      # en celular: proporción del dibujo sin el blanco de los extremos y desde dónde recortar
+    sketch_html = (f'<section class="tira-sketch" aria-label="Sketch"{sk_css}><img src="/img/{sk[0]}" width="{sk[2]}" height="{sk[3]}" loading="lazy" '
+                   f'alt="{e("Sketch · " + f["titulo"])}"></section>\n') if sk else ""
     filas_html = "".join(f'<div class="dato"><dt>{e(a.upper())}</dt><dd>{e(b)}</dd></div>' for a, b in filas if b)
     tour = TOURS.get(EN2ES.get(uri, uri)) or page.get("tour")        # recorrido(s) 360° del proyecto, si tiene (igual en español e inglés)
     # una dirección, o una lista de [dirección, nombre en español, nombre en inglés] cuando el proyecto tiene varios recorridos
@@ -447,7 +451,7 @@ def render_proyecto(uri, page, lang):
     ab_html = (f'<a class="apertura-foto foto" href="{img(ab[0])}">{ab_img}</a>' if propia
                else f'<div class="apertura-foto">{ab_img}</div>')
     movil = propia or ab[0] != f["fotos"][0][0]
-    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}{' apertura-con-sketch' if sk else ''}">
+    parts = [f"""<section class="apertura{' apertura-propia' if propia else ''}{' apertura-movil' if movil else ''}">
   <div class="apertura-panel">
     <div class="apertura-top"><span>{e(t['proyecto'])}</span><span>IM3D ARQUITECTURA</span></div>
     <div class="apertura-centro">
@@ -455,13 +459,12 @@ def render_proyecto(uri, page, lang):
       <i class="regla"></i>
       <dl class="datos">{filas_html}</dl>
       {texto_html}
-      {sketch_html}
     </div>
     <div class="apertura-pie"><span>IM3D ARQUITECTURA</span></div>
   </div>
   {ab_html}
 </section>
-<div class="galeria">"""]
+{sketch_html}<div class="galeria">"""]
     rot = rotulo(f["titulo"], lugar_corto(f["lugar"]))
     # Las casas construidas abren con sus fotografías ("obra") y cierran con los renders del proyecto
     obra = gal.get("obra", 0)

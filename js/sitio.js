@@ -12,7 +12,7 @@
   }
 
   // Lightbox
-  var fotos = Array.prototype.slice.call(document.querySelectorAll('.apertura-sketch, .apertura-foto.foto, .galeria .foto'));
+  var fotos = Array.prototype.slice.call(document.querySelectorAll('.apertura-foto.foto, .galeria .foto'));
   var lb = document.getElementById('lightbox');
   if (fotos.length && lb) {
     var lbImg = lb.querySelector('img');

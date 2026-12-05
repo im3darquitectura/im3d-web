@@ -87,7 +87,7 @@ con una imagen de menos de 300 px de ancho WhatsApp muestra la vista previa pequ
 - La ficha solo muestra ubicación, área y fotografía (las que el proyecto tenga en `data.json`).
 - El texto corto de cada proyecto está en `fuente/textos.json`: `"dirección en español": ["texto en español", "texto en inglés"]`.
 - Las fotos van sin rótulo debajo.
-- Sketch (opcional): se registra en `fuente/sketches.json` (`"dirección en español": [png transparente, jpg para ampliar, ancho, alto]`); sale debajo del texto de la ficha y se amplía al tocarlo. Los archivos van en `fuente/static/img/`.
+- Sketch (opcional): es una tira horizontal de 2560 × 531 con la planta y los alzados en fila. Se registra en `fuente/sketches.json` (`"dirección en español": [png transparente, jpg, ancho, alto]`) y sale a todo el ancho entre la ficha y la galería; en celular conserva su altura y se recorre deslizando hacia los lados. Los archivos van en `fuente/static/img/`.
 
 ### Inicio y lista de proyectos
 
